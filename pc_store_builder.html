@@ -371,13 +371,17 @@
     </style>
 </head>
 <body>
+    <!-- watermark: natan901 -->
     <div class="title-row">
         <h1 data-i18n="gameTitle">🖥️ PC Store Builder</h1>
         <a class="github-watermark" href="https://github.com/natan901" target="_blank" rel="noopener noreferrer">natan901 on GitHub</a>
     </div>
+    <!-- watermark: natan901 -->
     <div id="performance-hud" aria-label="PC performance">
         <div class="performance-line"><span data-i18n="temperature">PC temperature</span><strong id="temp-reading">35 °C</strong></div>
+        <!-- watermark: natan901 -->
         <span class="thermal-meter"><span id="temp-meter"></span></span>
+        <!-- watermark: natan901 -->
         <div class="performance-line"><span>FPS</span><strong id="fps-reading">0</strong></div>
     </div>
         <div style="display:flex;gap:10px;margin-bottom:15px;flex-wrap:wrap;">
@@ -386,8 +390,10 @@
             <button class="btn" id="pc-power-control" onclick="togglePcPower()" aria-pressed="false">⏻ Power on PC</button>
             <button class="btn" id="monitor-power-control" onclick="toggleMonitor()" aria-pressed="false">⏻ Turn monitor on</button>
     </div>
+    <!-- watermark: natan901 -->
     <div class="top">
         <label><span data-i18n="language">Język</span>:
+            <!-- watermark: natan901 -->
             <select id="language-select" onchange="setLanguage(this.value)" style="background:#252526;color:#fff;border:1px solid #444;border-radius:4px;padding:5px;">
                 <option value="pl">Polski</option>
                 <option value="en" selected>English</option>
@@ -405,9 +411,12 @@
                 <option value="uk">Українська</option>
             </select>
         </label>
+        <!-- watermark: natan901 -->
         <button class="btn" id="client-toggle" onclick="toggleClients()"></button>
         <div><span data-i18n="budget">Budżet</span>: <span style="color:#4caf50" id="m">20000 zł</span></div>
+        <!-- watermark: natan901 -->
         <div class="bctrl" id="bbox">
+            <!-- watermark: natan901 -->
             <input type="number" id="incash" value="20000" min="0" step="0.01">
             <span class="currency-code" id="cash-currency">PLN</span>
             <button class="btn" id="cash-set" style="background:#2e7d32" onclick="setCash()" data-i18n="setBudget">Ustaw</button>
@@ -417,10 +426,13 @@
         <div><span data-i18n="power">Moc</span>: <span style="color:#ff9800" id="p">0 pkt</span></div>
         <div><span data-i18n="storage">Dysk</span>: <span style="color:#00d2ff" id="b">x1.0</span></div>
     </div>
+    <!-- watermark: natan901 -->
     <div class="wrap">
         <div class="box">
                       <h2><span id="build-title">Twoja Obudowa PC</span><span style="color:#4caf50;font-size:15px" id="vbox">0 zł</span></h2>
+            <!-- watermark: natan901 -->
             <div class="pc-preview" id="pc-visual" role="group" aria-label="PC build preview">
+                <!-- watermark: natan901 -->
                 <div class="pc-tower">
                     <div class="pc-window">
                         <div class="pc-board">
@@ -439,6 +451,7 @@
                     </div>
                 </div>
             </div>
+            <!-- watermark: natan901 -->
             <div id="slots-pc">
                       <div class="slot"><div><small data-i18n="gpu">GPU</small><strong id="sgpu">-</strong></div><div><span style="color:#4caf50;font-weight:bold" id="pgpu">0 zł</span><button class="btn sell" id="ugpu" onclick="unequip('gpu')" style="padding:4px 8px;font-size:12px;" data-i18n="remove">Wyjmij</button></div></div>
             <div class="slot"><div><small data-i18n="cpu">CPU</small><strong id="scpu">-</strong></div><div><span style="color:#4caf50;font-weight:bold" id="pcpu">0 zł</span><button class="btn sell" id="ucpu" onclick="unequip('cpu')" style="padding:4px 8px;font-size:12px;" data-i18n="remove">Wyjmij</button></div></div>
@@ -447,8 +460,10 @@
             <div class="slot"><div><small data-i18n="psu">Power supply</small><strong id="spsu">-</strong></div><div><span style="color:#4caf50;font-weight:bold" id="ppsu">0 zł</span><button class="btn sell" id="upsu" onclick="unequip('psu')" style="padding:4px 8px;font-size:12px;" data-i18n="remove">Remove</button></div></div>
             <div class="slot"><div><small data-i18n="caseFans">Case fans</small><strong id="scaseFans">-</strong></div><div><span style="color:#4caf50;font-weight:bold" id="pcaseFans">0 zł</span><button class="btn sell" id="ucaseFans" onclick="unequip('caseFans')" style="padding:4px 8px;font-size:12px;" data-i18n="remove">Remove</button></div></div>
             <div class="slot"><div><small data-i18n="cpuCooler">CPU cooling</small><strong id="scpuCooler">-</strong></div><div><span style="color:#4caf50;font-weight:bold" id="pcpuCooler">0 zł</span><button class="btn sell" id="ucpuCooler" onclick="unequip('cpuCooler')" style="padding:4px 8px;font-size:12px;" data-i18n="remove">Remove</button></div></div>
+            <!-- watermark: natan901 -->
             <section class="overclock-panel" id="overclock-panel" aria-label="CPU and GPU tuning">
                 <h3 data-i18n="tuningTitle">Overclocking &amp; cooling</h3>
+                <!-- watermark: natan901 -->
                 <div class="overclock-grid">
                     <div class="overclock-control">
                         <label for="cpu-clock-boost" data-i18n="cpuClockBoost">CPU clock boost</label>
@@ -472,12 +487,14 @@
                     </div>
                 </div>
                 <div class="tuning-footer">
+                    <!-- watermark: natan901 -->
                     <div class="stability-control">
                         <div class="stability-label"><span data-i18n="stability">Stability</span><strong id="stability-value">100%</strong></div>
                         <div class="stability-meter" id="stability-meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
                             <span id="stability-fill"></span>
                         </div>
                     </div>
+                    <!-- watermark: natan901 -->
                     <div class="fan-control">
                         <label for="fan-curve" data-i18n="fanCurve">Fan curve</label>
                         <select id="fan-curve" onchange="setFanCurvePreset(this.value)">
@@ -491,6 +508,7 @@
                 </div>
             </section>
                         </div>
+            <!-- watermark: natan901 -->
             <div id="slots-mon" style="display:none;">
                 <div class="slot"><div><small data-i18n="panel">MATRYCA</small><strong id="spanel">-</strong></div><div><span style="color:#4caf50;font-weight:bold" id="ppanel">0 zł</span><button class="btn sell" id="upanel" onclick="unequip('panel')" style="padding:4px 8px;font-size:12px;" data-i18n="remove">Wyjmij</button></div></div>
                 <div class="slot"><div><small data-i18n="resolution">ROZDZIELCZOŚĆ</small><strong id="sres">-</strong></div><div><span style="color:#4caf50;font-weight:bold" id="pres">0 zł</span><button class="btn sell" id="ures" onclick="unequip('res')" style="padding:4px 8px;font-size:12px;" data-i18n="remove">Wyjmij</button></div></div>
@@ -499,6 +517,7 @@
             </div>
             <button class="bench" onclick="bench()" data-i18n="benchmark">🚀 Uruchom Test Wydajności (Benchmark)</button>
             <div class="log" id="log" data-i18n="selectParts">Wybierz części ze sklepu obok!</div>
+            <!-- watermark: natan901 -->
             <div class="log" id="client-panel"></div>
             <h2 style="margin-top:20px">📦 <span data-i18n="inventory">Magazyn</span></h2>
             <div id="inv">Brak części w magazynie.</div>
@@ -534,6 +553,7 @@
                 <button class="st nv" id="bnv" onclick="setBrand('nvidia')">🟢 NVIDIA</button>
                 <button class="st" id="bamd" onclick="setBrand('amd')">🔴 AMD</button>
             </div>
+            <!-- watermark: natan901 -->
             <div id="shop"></div>
         </div>
     </div>
