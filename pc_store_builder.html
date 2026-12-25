@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>PC Store Builder</title>
+    <title data-i18n="documentTitle">PC Store Builder</title>
     <style>
         body {
             font-family: 'Segoe UI', sans-serif;
@@ -417,12 +417,12 @@
         <div style="display:flex;gap:10px;margin-bottom:15px;flex-wrap:wrap;">
         <button class="btn" id="mode-pc" onclick="setMode('pc')" style="background:#2196f3;font-size:15px;padding:10px 18px;" data-i18n="modePc">Build a PC</button>
         <button class="btn" id="mode-mon" onclick="setMode('mon')" style="background:#455a64;font-size:15px;padding:10px 18px;" data-i18n="modeMonitor">Build a monitor</button>
-            <button class="btn" id="pc-power-control" onclick="togglePcPower()" aria-pressed="false">Power on PC</button>
-            <button class="btn" id="monitor-power-control" onclick="toggleMonitor()" aria-pressed="false">Turn monitor on</button>
+            <button class="btn" id="pc-power-control" onclick="togglePcPower()" aria-pressed="false" data-i18n="pcPowerOn">Power on PC</button>
+            <button class="btn" id="monitor-power-control" onclick="toggleMonitor()" aria-pressed="false" data-i18n="monitorOn">Turn monitor on</button>
     </div>
     <!-- watermark: natan901 -->
     <div class="top">
-        <label><span data-i18n="language">JĂ„â„˘zyk</span>:
+        <label><span data-i18n="language">Language</span>:
             <!-- watermark: natan901 -->
             <select id="language-select" onchange="setLanguage(this.value)" style="background:#252526;color:#fff;border:1px solid #444;border-radius:4px;padding:5px;">
                 <option value="pl">Polski</option>
@@ -559,7 +559,7 @@
             <!-- watermark: natan901 -->
             <div class="log" id="client-panel" role="region" aria-live="polite" aria-label="Client ticket"></div>
             <h2 style="margin-top:20px"><span data-i18n="inventory">Inventory</span></h2>
-            <div id="inv">Inventory is empty.</div>
+            <div id="inv" data-i18n="emptyInventory">Inventory is empty.</div>
         </div>
         <div class="box">
                         <h2>
@@ -626,6 +626,7 @@
             },
             en: {
                 gameTitle: 'Ä‘Ĺşâ€“Ä„ÄŹÂ¸Ĺą PC Store Builder', language: 'Language', modePc: 'Ä‘Ĺşâ€“Ä„ÄŹÂ¸Ĺą Build a PC', modeMonitor: 'Ä‘Ĺşâ€śĹź Build a monitor',
+                pcPowerOn: 'Power on PC', pcPowerOff: 'Turn off PC',
                 budget: 'Budget', setBudget: 'Set', budgetOff: 'Disable budget (Ă˘ÂĹľ)', budgetOn: 'Enable budget (Ă˘ÂĹľ)',
                 valuePc: 'PC value', power: 'Power', storage: 'Drive', buildPc: 'Your PC build', buildMonitor: 'Your monitor',
                 gpu: 'GPU', cpu: 'CPU', ram: 'RAM', disk: 'Drive', panel: 'Panel', resolution: 'Resolution',
@@ -1857,6 +1858,7 @@
         const czysteTlumaczenia = {
             pl: {
                 gameTitle: 'PC Store Builder', language: 'Język', modePc: 'Budowanie PC', modeMonitor: 'Budowanie monitora',
+                pcPowerOn: 'Włącz komputer', pcPowerOff: 'Wyłącz komputer',
                 budget: 'Budżet', setBudget: 'Ustaw', budgetOff: 'Wyłącz budżet (∞)', budgetOn: 'Włącz budżet (∞)',
                 valuePc: 'Wartość PC', power: 'Moc', storage: 'Dysk', buildPc: 'Twój PC', buildMonitor: 'Twój monitor',
                 gpu: 'GPU', cpu: 'CPU', ram: 'RAM', disk: 'Dysk', panel: 'Matryca', resolution: 'Rozdzielczość',
@@ -1879,6 +1881,7 @@
             },
             es: {
                 gameTitle: 'Magnate de PC', language: 'Idioma', modePc: 'Montar PC', modeMonitor: 'Montar monitor',
+                pcPowerOn: 'Encender PC', pcPowerOff: 'Apagar PC',
                 budget: 'Presupuesto', setBudget: 'Establecer', budgetOff: 'Desactivar presupuesto (∞)', budgetOn: 'Activar presupuesto (∞)',
                 valuePc: 'Valor del PC', power: 'Potencia', storage: 'Disco', buildPc: 'Tu PC', buildMonitor: 'Tu monitor',
                 remove: 'Retirar', benchmark: 'Ejecutar prueba de rendimiento', selectParts: 'Elige componentes de la tienda.',
@@ -1891,6 +1894,7 @@
             },
             fr: {
                 gameTitle: 'Tycoon constructeur de PC', language: 'Langue', modePc: 'Construire un PC', modeMonitor: 'Construire un écran',
+                pcPowerOn: 'Allumer le PC', pcPowerOff: 'Éteindre le PC',
                 budget: 'Budget', setBudget: 'Définir', budgetOff: 'Désactiver le budget (∞)', budgetOn: 'Activer le budget (∞)',
                 valuePc: 'Valeur du PC', power: 'Puissance', storage: 'Stockage', buildPc: 'Votre PC', buildMonitor: 'Votre écran',
                 remove: 'Retirer', benchmark: 'Lancer le test de performance', selectParts: 'Choisissez des composants dans la boutique.',
@@ -1903,6 +1907,7 @@
             },
             de: {
                 gameTitle: 'PC-Bau-Tycoon', language: 'Sprache', modePc: 'PC bauen', modeMonitor: 'Monitor bauen',
+                pcPowerOn: 'PC einschalten', pcPowerOff: 'PC ausschalten',
                 budget: 'Budget', setBudget: 'Festlegen', budgetOff: 'Budget deaktivieren (∞)', budgetOn: 'Budget aktivieren (∞)',
                 valuePc: 'PC-Wert', power: 'Leistung', storage: 'Laufwerk', buildPc: 'Dein PC', buildMonitor: 'Dein Monitor',
                 remove: 'Ausbauen', benchmark: 'Leistungstest starten', selectParts: 'Wähle Teile im Shop aus!',
@@ -1915,6 +1920,7 @@
             },
             it: {
                 gameTitle: 'Tycoon assemblaggio PC', language: 'Lingua', modePc: 'Assembla un PC', modeMonitor: 'Assembla un monitor',
+                pcPowerOn: 'Accendi PC', pcPowerOff: 'Spegni PC',
                 budget: 'Budget', setBudget: 'Imposta', budgetOff: 'Disattiva budget (∞)', budgetOn: 'Attiva budget (∞)',
                 valuePc: 'Valore del PC', power: 'Potenza', storage: 'Unità', buildPc: 'Il tuo PC', buildMonitor: 'Il tuo monitor',
                 remove: 'Rimuovi', benchmark: 'Avvia test prestazioni', selectParts: 'Scegli i componenti dal negozio!',
@@ -1927,6 +1933,7 @@
             },
             ar: {
                 gameTitle: 'باني متجر الحاسوب', language: 'اللغة', modePc: 'بناء حاسوب', modeMonitor: 'بناء شاشة',
+                pcPowerOn: 'تشغيل الحاسوب', pcPowerOff: 'إطفاء الحاسوب',
                 budget: 'الميزانية', setBudget: 'تعيين', budgetOff: 'تعطيل الميزانية (∞)', budgetOn: 'تفعيل الميزانية (∞)',
                 valuePc: 'قيمة الحاسوب', power: 'القوة', storage: 'محرك الأقراص', buildPc: 'حاسوبك', buildMonitor: 'شاشتك',
                 remove: 'إزالة', benchmark: 'تشغيل اختبار الأداء', selectParts: 'اختر القطع من المتجر.',
@@ -1938,6 +1945,7 @@
             },
             ru: {
                 gameTitle: 'Конструктор ПК', language: 'Язык', modePc: 'Сборка ПК', modeMonitor: 'Сборка монитора',
+                pcPowerOn: 'Включить ПК', pcPowerOff: 'Выключить ПК',
                 budget: 'Бюджет', setBudget: 'Установить', budgetOff: 'Отключить бюджет (∞)', budgetOn: 'Включить бюджет (∞)',
                 valuePc: 'Стоимость ПК', power: 'Мощность', storage: 'Диск', buildPc: 'Ваш ПК', buildMonitor: 'Ваш монитор',
                 remove: 'Убрать', benchmark: 'Запустить тест производительности', selectParts: 'Выберите комплектующие в магазине.',
@@ -1949,6 +1957,7 @@
             },
             uk: {
                 gameTitle: 'Конструктор ПК', language: 'Мова', modePc: 'Зібрати ПК', modeMonitor: 'Зібрати монітор',
+                pcPowerOn: 'Увімкнути ПК', pcPowerOff: 'Вимкнути ПК',
                 budget: 'Бюджет', setBudget: 'Встановити', budgetOff: 'Вимкнути бюджет (∞)', budgetOn: 'Увімкнути бюджет (∞)',
                 valuePc: 'Вартість ПК', power: 'Потужність', storage: 'Диск', buildPc: 'Ваш ПК', buildMonitor: 'Ваш монітор',
                 remove: 'Вийняти', benchmark: 'Запустити тест продуктивності', selectParts: 'Оберіть комплектуючі в магазині.',
@@ -1960,6 +1969,7 @@
             },
             ja: {
                 gameTitle: 'PCストアビルダー', language: '言語', modePc: 'PCを組み立てる', modeMonitor: 'モニターを組み立てる',
+                pcPowerOn: 'PCの電源を入れる', pcPowerOff: 'PCの電源を切る',
                 budget: '予算', setBudget: '設定', budgetOff: '予算を無効化 (∞)', budgetOn: '予算を有効化 (∞)',
                 valuePc: 'PCの価格', power: '性能', storage: 'ストレージ', buildPc: 'あなたのPC', buildMonitor: 'あなたのモニター',
                 remove: '取り外す', benchmark: '性能テストを開始', selectParts: 'ショップから部品を選んでください。',
@@ -1971,6 +1981,7 @@
             },
             'zh-CN': {
                 gameTitle: 'PC商店建造器', language: '语言', modePc: '组装电脑', modeMonitor: '组装显示器',
+                pcPowerOn: '打开电脑', pcPowerOff: '关闭电脑',
                 budget: '预算', setBudget: '设置', budgetOff: '关闭预算 (∞)', budgetOn: '开启预算 (∞)',
                 valuePc: '电脑价值', power: '性能', storage: '存储', buildPc: '你的电脑', buildMonitor: '你的显示器',
                 remove: '卸下', benchmark: '运行性能测试', selectParts: '请从商店选择配件。',
@@ -1982,6 +1993,7 @@
             },
             ko: {
                 gameTitle: 'PC 스토어 빌더', language: '언어', modePc: 'PC 조립', modeMonitor: '모니터 조립',
+                pcPowerOn: 'PC 켜기', pcPowerOff: 'PC 끄기',
                 budget: '예산', setBudget: '설정', budgetOff: '예산 끄기 (∞)', budgetOn: '예산 켜기 (∞)',
                 valuePc: 'PC 가격', power: '성능', storage: '드라이브', buildPc: '내 PC', buildMonitor: '내 모니터',
                 remove: '제거', benchmark: '성능 테스트 실행', selectParts: '상점에서 부품을 선택하세요.',
@@ -1993,6 +2005,7 @@
             },
             tr: {
                 gameTitle: 'PC Mağaza Oluşturucu', language: 'Dil', modePc: 'PC Oluştur', modeMonitor: 'Monitör Oluştur',
+                pcPowerOn: 'PC\'yi aç', pcPowerOff: 'PC\'yi kapat',
                 budget: 'Bütçe', setBudget: 'Ayarla', budgetOff: 'Bütçeyi kapat (∞)', budgetOn: 'Bütçeyi aç (∞)',
                 remove: 'Çıkar', benchmark: 'Performans testini başlat', selectParts: 'Mağazadan parçaları seçin.',
                 inventory: 'Envanter', emptyInventory: 'Envanteriniz boş.', shop: 'Parça mağazası',
@@ -2003,6 +2016,7 @@
             },
             'pt-BR': {
                 gameTitle: 'Construtor de PC', language: 'Idioma', modePc: 'Montar PC', modeMonitor: 'Montar monitor',
+                pcPowerOn: 'Ligar PC', pcPowerOff: 'Desligar PC',
                 budget: 'Orçamento', setBudget: 'Definir', budgetOff: 'Desativar orçamento (∞)', budgetOn: 'Ativar orçamento (∞)',
                 remove: 'Remover', benchmark: 'Executar teste de desempenho', selectParts: 'Escolha peças na loja.',
                 inventory: 'Inventário', emptyInventory: 'Seu inventário está vazio.', shop: 'Loja de peças',
@@ -2017,7 +2031,7 @@
         });
         Object.keys(jezyki).forEach(kod => {
             if (kod !== 'en') {
-                jezyki[kod] = Object.assign({}, czysteAngielskie, czysteTlumaczenia[kod] || {});
+                jezyki[kod] = Object.assign({}, czysteAngielskie, jezyki[kod], czysteTlumaczenia[kod] || {});
             }
         });
 
