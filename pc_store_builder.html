@@ -587,10 +587,10 @@
                 <button class="tab" id="t-hz" onclick="setTab('hz')" data-i18n="refreshShort">ODÄąĹˇWIEÄąÂ»ANIE</button>
                 <button class="tab" id="t-stand" onclick="setTab('stand')" data-i18n="standShort">PODSTAWA</button>
             </div>
-            <input type="text" id="search-in" oninput="ui()" data-i18n-placeholder="searchPlaceholder" placeholder="Ä‘Ĺşâ€ťĹ¤ Szukaj czĂ„â„˘Äąâ€şci po nazwie (np. RTX 4070, Ryzen 7, DDR5, M.2)..." style="width:100%;box-sizing:border-box;padding:9px 12px;margin-bottom:10px;border-radius:6px;border:1px solid #444;background:#121212;color:#fff;font-size:14px;">
+            <input type="text" id="search-in" oninput="ui()" data-i18n-placeholder="searchPlaceholder" placeholder="Szukaj części po nazwie (np. RTX 4070, Ryzen 7, DDR5, M.2)..." style="width:100%;box-sizing:border-box;padding:9px 12px;margin-bottom:10px;border-radius:6px;border:1px solid #444;background:#121212;color:#fff;font-size:14px;">
            <div class="sub" id="gsub" style="display:none">
-                <button class="st nv" id="bnv" onclick="setBrand('nvidia')">Ä‘ĹşĹşË NVIDIA</button>
-                <button class="st" id="bamd" onclick="setBrand('amd')">Ä‘Ĺşâ€ťÂ´ AMD</button>
+                <button class="st nv" id="bnv" onclick="setBrand('nvidia')">NVIDIA</button>
+                <button class="st" id="bamd" onclick="setBrand('amd')">AMD</button>
             </div>
             <!-- watermark: natan901 -->
             <div id="shop"></div>
@@ -1820,29 +1820,46 @@
         function naprawKodowanieTekstu(tekst) {
             if (typeof tekst !== 'string') return tekst;
             const naprawy = [
-                ['ÄąÄ˝', 'ż'], ['ÄąÄ…', 'ą'], ['Äąâ€š', 'ł'], ['ÄąĹź', 'ź'],
-                ['Äąâ€ş', 'ś'], ['ÄąÄľ', 'ń'], ['Ä„â€ˇ', 'ć'], ['ÄąĹˇ', 'ś'],
-                ['Ä‚Ĺ‚', 'ó'], ['Ä„Ä…', 'ę'], ['Ä‚Ĺˇ', 'ż'], ['Ä‚Â´', 'ô'],
-                ['Ä‚Â©', 'é'], ['Ä‚Â¨', 'è'], ['Ä‚Âª', 'ê'], ['Ä‚Â§', 'ç'],
-                ['Ä‚Ë‡', 'à'], ['Ä‚Â¤', 'ä'], ['Ä‚Â¶', 'ö'], ['Ä‚Â¼', 'ü'],
-                ['Ä‚Â±', 'ñ'], ['Ä‚Â­', 'í'], ['Ä‚Âº', 'ú'], ['Ä‚Â°', '°'],
-                ['Ä‚Â¡', '¡'], ['Ă‚Ë‡', '¿'], ['Ä‚Ä˝', 'ı'], ['ÄąĹş', 'ş'],
-                ['ÄąÄ…', 'ą'], ['Äąâ€š', 'ł'], ['Äąâ€ž', 'ż'], ['ÄąË‡', 'ż'],
-                ['Ă„â„˘', 'ę'], ['Ă„â€ˇ', 'ć'], ['Ă„Â…', 'ą'], ['Ă„Â±', 'ń'],
-                ['Ă„Â¶', 'ó'], ['Ă„Ë‡', 'ł'], ['Ă„Ĺş', 'ś'], ['Ă„Ĺˇ', 'ż'],
-                ['Ă˘ÂĹľ', '∞'], ['Ă˘Ĺ›â€¦', '✅'], ['Ă˘ĹąÂ»', '⏻'],
-                ['Ă˘â‚¬Ë', '•'], ['ÄąĹ‚', 'ł'], ['ÄąÂ»', 'ź'],
                 ['Ä‘Ĺşâ€“Ä„ÄŹÂ¸Ĺą', '🖥️'], ['Ä‘Ĺşâ€śĹź', '🖥️'], ['Ä‘ĹşĹˇâ‚¬', '📊'],
                 ['Ä‘Ĺşâ€ťĹ¤', '🔍'], ['Ä‘Ĺşâ€™Âµ', '💵'], ['Ä‘Ĺşâ€śÂ¤', '📦'],
-                ['Ä‘ĹşĹşË', '🖥️'], ['Ä‘Ĺşâ€ťÂ´', '🛠️'], ['zÄąâ€š', 'zł'],
-                ['zÄ‚Ĺ‚', 'zł'], ['Ă˘Ĺ—', '—'], ['Ă˘â‚¬â„˘', "'"],
-                ['Ă˘â‚¬Â¦', '…'], ['Ă˘â‚¬â€ť', '–'], ['Ă˘â‚¬Â°', '‰']
+                ['Ä‘ĹşĹşË', '🖥️'], ['Ä‘Ĺşâ€ťÂ´', '🛠️'],
+                ['zÄąâ€š', 'zł'], ['Ă˘ÂĹľ', '∞'], ['Ă˘Ĺ›â€¦', '✅'], ['Ă˘ĹąÂ»', '⏻'],
+                ['Ă˘â‚¬â„˘', "'"], ['Ă˘â‚¬Â¦', '…'], ['Ă˘â‚¬â€ť', '–'], ['Ă˘â‚¬Ë', '•']
             ];
             let wynik = tekst;
             naprawy.forEach(([zle, dobre]) => {
                 wynik = wynik.split(zle).join(dobre);
             });
-            return wynik.replace(/�/g, '');
+            tekst = wynik;
+            if (!/[ÄĂÂĐŃăâž]/.test(tekst) && !/[]/.test(tekst)) {
+                return tekst;
+            }
+
+            const cp1252 = {
+                '€': 0x80, '‚': 0x82, 'ƒ': 0x83, '„': 0x84, '…': 0x85,
+                '†': 0x86, '‡': 0x87, 'ˆ': 0x88, '‰': 0x89, 'Š': 0x8A,
+                '‹': 0x8B, 'Œ': 0x8C, 'Ž': 0x8E, '‘': 0x91, '’': 0x92,
+                '“': 0x93, '”': 0x94, '•': 0x95, '–': 0x96, '—': 0x97,
+                '˜': 0x98, '™': 0x99, 'š': 0x9A, '›': 0x9B, 'œ': 0x9C,
+                'ž': 0x9E, 'Ÿ': 0x9F
+            };
+            const bajty = [];
+            for (const znak of tekst) {
+                const kod = znak.codePointAt(0);
+                if (kod <= 0xFF) {
+                    bajty.push(cp1252[znak] || kod);
+                } else {
+                    const symbolMojibake = /[^\u0000-\u024F]/.test(znak);
+                    if (!symbolMojibake) return tekst;
+                    bajty.push(...new TextEncoder().encode(znak));
+                }
+            }
+            try {
+                const wynik = new TextDecoder('utf-8', { fatal: true }).decode(new Uint8Array(bajty));
+                return wynik.replace(/�/g, '');
+            } catch (_) {
+                return tekst;
+            }
         }
 
         Object.keys(jezyki).forEach(kod => {
@@ -1856,6 +1873,35 @@
         });
 
         const czysteTlumaczenia = {
+            en: {
+                gameTitle: 'PC Store Builder', language: 'Language', modePc: 'Build a PC', modeMonitor: 'Build a monitor',
+                pcPowerOn: 'Power on PC', pcPowerOff: 'Turn off PC',
+                temperature: 'Temperature', total: 'Total', tuningTitle: 'Overclocking & cooling',
+                budget: 'Budget', setBudget: 'Set', budgetOff: 'Disable budget (∞)', budgetOn: 'Enable budget (∞)',
+                valuePc: 'PC value', power: 'Power', storage: 'Drive', buildPc: 'Your PC build', buildMonitor: 'Your monitor',
+                gpu: 'GPU', cpu: 'CPU', ram: 'RAM', disk: 'Drive', psu: 'Power supply', caseFans: 'Case fans', cpuCooler: 'CPU cooling',
+                noPsu: 'No power supply', noCaseFans: 'No case fans', noCpuCooler: 'No CPU cooling',
+                panel: 'Panel', resolution: 'Resolution',
+                refresh: 'Refresh rate (Hz)', refreshShort: 'Refresh rate', stand: 'Stand / case', standShort: 'Stand',
+                clientTypeLabel: 'Customer type', clientTypeParts: 'Parts request', clientTypeMonitor: 'Monitor request',
+                clientTypePcBudget: 'PC with budget', clientTypePcUnlimited: 'PC without budget',
+                sortDefault: 'Sort: default',
+                remove: 'Remove', benchmark: 'Run performance test', selectParts: 'Choose parts from the shop!',
+                inventory: 'Inventory', emptyInventory: 'Your inventory is empty.', shop: 'Parts shop',
+                sortDefault: 'Sort: default', sortPriceAsc: 'Price: low to high', sortPriceDesc: 'Price: high to low',
+                sortPowerAsc: 'Performance: low to high', sortPowerDesc: 'Performance: high to low',
+                searchPlaceholder: 'Search parts by name (e.g. RTX 4070, Ryzen 7, DDR5, M.2)...',
+                points: 'pts', equipped: 'Installed', sell: 'Sell (+{amount})', delete: 'Delete', equip: 'Equip',
+                pc: 'PC', monitor: 'Monitor', noCpu: 'No processor', noRam: 'No RAM',
+                noDisk: 'No drive', noPanel: 'No panel', noResolution: 'No resolution',
+                noRefresh: 'No refresh rate', noStand: 'No stand', integratedGpu: 'Integrated graphics (Starter)',
+                monitorOff: 'Monitor is off', monitorOn: 'Turn monitor on', monitorPowerOff: 'Turn monitor off',
+                noSignal: 'No signal', monitorNeeds: 'Add a panel, resolution, and refresh rate.',
+                desktop: 'Desktop', taskbar: 'Desktop', notes: 'Notepad', notesPlaceholder: 'Start typing...',
+                calculator: 'Calculator', colorTest: 'Color test', nextColor: 'Next color',
+                colorRed: 'Red', colorGreen: 'Green', colorBlue: 'Blue', colorWhite: 'White', colorBlack: 'Black',
+                decimal: '.', error: 'Error', documentTitle: 'PC Store Builder'
+            },
             pl: {
                 gameTitle: 'PC Store Builder', language: 'Język', modePc: 'Budowanie PC', modeMonitor: 'Budowanie monitora',
                 pcPowerOn: 'Włącz komputer', pcPowerOff: 'Wyłącz komputer',
@@ -1946,14 +1992,34 @@
             ru: {
                 gameTitle: 'Конструктор ПК', language: 'Язык', modePc: 'Сборка ПК', modeMonitor: 'Сборка монитора',
                 pcPowerOn: 'Включить ПК', pcPowerOff: 'Выключить ПК',
+                temperature: 'Температура', total: 'Итого', tuningTitle: 'Разгон и охлаждение',
                 budget: 'Бюджет', setBudget: 'Установить', budgetOff: 'Отключить бюджет (∞)', budgetOn: 'Включить бюджет (∞)',
                 valuePc: 'Стоимость ПК', power: 'Мощность', storage: 'Диск', buildPc: 'Ваш ПК', buildMonitor: 'Ваш монитор',
+                gpu: 'Видеокарта', cpu: 'Процессор', ram: 'ОЗУ', disk: 'Диск', psu: 'Блок питания',
+                caseFans: 'Корпусные вентиляторы', cpuCooler: 'Охлаждение CPU',
+                noPsu: 'Нет блока питания', noCaseFans: 'Нет корпусных вентиляторов', noCpuCooler: 'Нет охлаждения CPU',
+                noCpu: 'Нет процессора', noRam: 'Нет оперативной памяти', noDisk: 'Нет диска',
+                noPanel: 'Нет матрицы', noResolution: 'Нет разрешения', noRefresh: 'Нет частоты обновления',
+                noStand: 'Нет подставки', integratedGpu: 'Интегрированная графика (стартовая)',
+                panel: 'Матрица', resolution: 'Разрешение', refresh: 'Частота (Гц)', refreshShort: 'Частота',
+                stand: 'Подставка / корпус', standShort: 'Подставка',
                 remove: 'Убрать', benchmark: 'Запустить тест производительности', selectParts: 'Выберите комплектующие в магазине.',
                 inventory: 'Инвентарь', emptyInventory: 'Инвентарь пуст.', shop: 'Магазин комплектующих',
                 searchPlaceholder: 'Поиск комплектующих...', points: 'очк.', equipped: 'Установлено',
+                sell: 'Продать (+{amount})', delete: 'Удалить', equip: 'Установить',
                 monitorOff: 'Монитор выключен', monitorOn: 'Включить монитор', monitorPowerOff: 'Выключить монитор',
-                noSignal: 'Нет сигнала', desktop: 'Рабочий стол', taskbar: 'Панель задач', notes: 'Блокнот',
-                calculator: 'Калькулятор', error: 'Ошибка', documentTitle: 'Конструктор ПК'
+                noSignal: 'Нет сигнала', monitorNeeds: 'Добавьте матрицу, разрешение и частоту обновления.',
+                desktop: 'Рабочий стол', taskbar: 'Панель задач', notes: 'Блокнот', notesPlaceholder: 'Начните вводить текст...',
+                calculator: 'Калькулятор', colorTest: 'Тест цветов', nextColor: 'Следующий цвет',
+                colorRed: 'Красный', colorGreen: 'Зеленый', colorBlue: 'Синий', colorWhite: 'Белый', colorBlack: 'Черный',
+                decimal: ',', error: 'Ошибка',
+                clientTypeLabel: 'Тип клиента', clientTypeParts: 'Заказ комплектующих', clientTypeMonitor: 'Заказ монитора',
+                clientTypePcBudget: 'ПК с бюджетом', clientTypePcUnlimited: 'ПК без ограничения бюджета',
+                clientsTurnOn: 'Включить клиентов', clientsTurnOff: 'Выключить клиентов',
+                sortDefault: 'Сортировка: по умолчанию',
+                sortPriceAsc: 'Цена: по возрастанию', sortPriceDesc: 'Цена: по убыванию',
+                sortPowerAsc: 'Производительность: по возрастанию', sortPowerDesc: 'Производительность: по убыванию',
+                documentTitle: 'Конструктор ПК'
             },
             uk: {
                 gameTitle: 'Конструктор ПК', language: 'Мова', modePc: 'Зібрати ПК', modeMonitor: 'Зібрати монітор',
@@ -2035,6 +2101,157 @@
             }
         });
 
+        const uzupelnieniaTlumaczen = {
+            pl: {
+                tuningTitle:'Podkręcanie i chłodzenie', cpuClockBoost:'Zegar CPU', cpuVoltage:'Napięcie CPU',
+                gpuClockBoost:'Zegar GPU', gpuVoltage:'Napięcie GPU', stability:'Stabilność', fanCurve:'Profil wentylatora',
+                fanSilent:'Cichy', fanBalanced:'Zrównoważony', fanMax:'Maks. obroty', powerDraw:'Pobór mocy',
+                psuCapacity:'Moc zasilacza', noPsu:'Brak zasilacza', notInstalled:'Nie zamontowano',
+                clientTypeLabel:'Typ klienta', clientTypeParts:'Zamówienie części', clientTypeMonitor:'Zamówienie monitora',
+                clientTypePcBudget:'PC z budżetem', clientTypePcUnlimited:'PC bez limitu budżetu',
+                clientsTurnOn:'Włącz klientów', clientsTurnOff:'Wyłącz klientów'
+            },
+            en: {
+                tuningTitle:'Overclocking & cooling', cpuClockBoost:'CPU clock boost', cpuVoltage:'CPU voltage',
+                gpuClockBoost:'GPU clock boost', gpuVoltage:'GPU voltage', stability:'Stability', fanCurve:'Fan curve',
+                fanSilent:'Silent', fanBalanced:'Balanced', fanMax:'Max RPM', powerDraw:'Power draw',
+                psuCapacity:'PSU capacity', noPsu:'No power supply', notInstalled:'Not installed',
+                clientTypeLabel:'Customer type', clientTypeParts:'Parts request', clientTypeMonitor:'Monitor request',
+                clientTypePcBudget:'PC with budget', clientTypePcUnlimited:'PC without budget',
+                clientsTurnOn:'Turn clients on', clientsTurnOff:'Turn clients off'
+            },
+            es: {
+                tuningTitle:'Overclock y refrigeración', cpuClockBoost:'Frecuencia CPU', cpuVoltage:'Voltaje CPU',
+                gpuClockBoost:'Frecuencia GPU', gpuVoltage:'Voltaje GPU', stability:'Estabilidad', fanCurve:'Curva de ventiladores',
+                fanSilent:'Silencioso', fanBalanced:'Equilibrado', fanMax:'RPM máximas', powerDraw:'Consumo',
+                psuCapacity:'Potencia de la fuente', noPsu:'Sin fuente de alimentación', notInstalled:'No instalada',
+                clientTypeLabel:'Tipo de cliente', clientTypeParts:'Pedido de piezas', clientTypeMonitor:'Pedido de monitor',
+                clientTypePcBudget:'PC con presupuesto', clientTypePcUnlimited:'PC sin límite de presupuesto',
+                clientsTurnOn:'Activar clientes', clientsTurnOff:'Desactivar clientes'
+            },
+            fr: {
+                tuningTitle:'Overclocking et refroidissement', cpuClockBoost:'Fréquence CPU', cpuVoltage:'Tension CPU',
+                gpuClockBoost:'Fréquence GPU', gpuVoltage:'Tension GPU', stability:'Stabilité', fanCurve:'Courbe des ventilateurs',
+                fanSilent:'Silencieux', fanBalanced:'Équilibré', fanMax:'RPM max', powerDraw:'Consommation',
+                psuCapacity:'Capacité de l’alimentation', noPsu:'Aucune alimentation', notInstalled:'Non installé',
+                clientTypeLabel:'Type de client', clientTypeParts:'Commande de composants', clientTypeMonitor:'Commande d’écran',
+                clientTypePcBudget:'PC avec budget', clientTypePcUnlimited:'PC sans limite de budget',
+                clientsTurnOn:'Activer les clients', clientsTurnOff:'Désactiver les clients'
+            },
+            de: {
+                tuningTitle:'Übertaktung & Kühlung', cpuClockBoost:'CPU-Takt', cpuVoltage:'CPU-Spannung',
+                gpuClockBoost:'GPU-Takt', gpuVoltage:'GPU-Spannung', stability:'Stabilität', fanCurve:'Lüfterkurve',
+                fanSilent:'Leise', fanBalanced:'Ausgeglichen', fanMax:'Max. Drehzahl', powerDraw:'Leistungsaufnahme',
+                psuCapacity:'Netzteilleistung', noPsu:'Kein Netzteil', notInstalled:'Nicht installiert',
+                clientTypeLabel:'Kundentyp', clientTypeParts:'Teileauftrag', clientTypeMonitor:'Monitorauftrag',
+                clientTypePcBudget:'PC mit Budget', clientTypePcUnlimited:'PC ohne Budgetlimit',
+                clientsTurnOn:'Kunden einschalten', clientsTurnOff:'Kunden ausschalten'
+            },
+            it: {
+                tuningTitle:'Overclock e raffreddamento', cpuClockBoost:'Frequenza CPU', cpuVoltage:'Voltaggio CPU',
+                gpuClockBoost:'Frequenza GPU', gpuVoltage:'Voltaggio GPU', stability:'Stabilità', fanCurve:'Curva ventole',
+                fanSilent:'Silenziosa', fanBalanced:'Bilanciata', fanMax:'RPM massimi', powerDraw:'Consumo',
+                psuCapacity:'Potenza alimentatore', noPsu:'Nessun alimentatore', notInstalled:'Non installato',
+                clientTypeLabel:'Tipo di cliente', clientTypeParts:'Richiesta componenti', clientTypeMonitor:'Richiesta monitor',
+                clientTypePcBudget:'PC con budget', clientTypePcUnlimited:'PC senza limite di budget',
+                clientsTurnOn:'Attiva clienti', clientsTurnOff:'Disattiva clienti'
+            },
+            ru: {
+                tuningTitle:'Разгон и охлаждение', cpuClockBoost:'Частота CPU', cpuVoltage:'Напряжение CPU',
+                gpuClockBoost:'Частота GPU', gpuVoltage:'Напряжение GPU', stability:'Стабильность', fanCurve:'Профиль вентиляторов',
+                fanSilent:'Тихий', fanBalanced:'Сбалансированный', fanMax:'Макс. обороты', powerDraw:'Потребление',
+                psuCapacity:'Мощность блока питания', noPsu:'Нет блока питания', notInstalled:'Не установлен',
+                clientTypeLabel:'Тип клиента', clientTypeParts:'Заказ комплектующих', clientTypeMonitor:'Заказ монитора',
+                clientTypePcBudget:'ПК с бюджетом', clientTypePcUnlimited:'ПК без лимита бюджета',
+                clientsTurnOn:'Включить клиентов', clientsTurnOff:'Выключить клиентов'
+            },
+            uk: {
+                tuningTitle:'Розгін і охолодження', cpuClockBoost:'Частота CPU', cpuVoltage:'Напруга CPU',
+                gpuClockBoost:'Частота GPU', gpuVoltage:'Напруга GPU', stability:'Стабільність', fanCurve:'Профіль вентиляторів',
+                fanSilent:'Тихий', fanBalanced:'Збалансований', fanMax:'Макс. оберти', powerDraw:'Споживання',
+                psuCapacity:'Потужність блока живлення', noPsu:'Немає блока живлення', notInstalled:'Не встановлено',
+                clientTypeLabel:'Тип клієнта', clientTypeParts:'Замовлення комплектуючих', clientTypeMonitor:'Замовлення монітора',
+                clientTypePcBudget:'ПК з бюджетом', clientTypePcUnlimited:'ПК без ліміту бюджету',
+                clientsTurnOn:'Увімкнути клієнтів', clientsTurnOff:'Вимкнути клієнтів'
+            },
+            ar: {
+                tuningTitle:'رفع التردد والتبريد', cpuClockBoost:'تردد المعالج', cpuVoltage:'جهد المعالج',
+                gpuClockBoost:'تردد بطاقة الرسوم', gpuVoltage:'جهد بطاقة الرسوم', stability:'الثبات', fanCurve:'منحنى المراوح',
+                fanSilent:'هادئ', fanBalanced:'متوازن', fanMax:'أقصى دورة', powerDraw:'استهلاك الطاقة',
+                psuCapacity:'سعة مزود الطاقة', noPsu:'لا يوجد مزود طاقة', notInstalled:'غير مثبت',
+                clientTypeLabel:'نوع العميل', clientTypeParts:'طلب قطع', clientTypeMonitor:'طلب شاشة',
+                clientTypePcBudget:'حاسوب بميزانية', clientTypePcUnlimited:'حاسوب بلا حد للميزانية',
+                clientsTurnOn:'تشغيل العملاء', clientsTurnOff:'إيقاف العملاء'
+            },
+            ja: {
+                tuningTitle:'オーバークロックと冷却', cpuClockBoost:'CPUクロック', cpuVoltage:'CPU電圧',
+                gpuClockBoost:'GPUクロック', gpuVoltage:'GPU電圧', stability:'安定性', fanCurve:'ファンカーブ',
+                fanSilent:'サイレント', fanBalanced:'バランス', fanMax:'最大RPM', powerDraw:'消費電力',
+                psuCapacity:'電源容量', noPsu:'電源なし', notInstalled:'未装着',
+                clientTypeLabel:'顧客タイプ', clientTypeParts:'部品注文', clientTypeMonitor:'モニター注文',
+                clientTypePcBudget:'予算ありPC', clientTypePcUnlimited:'予算制限なしPC',
+                clientsTurnOn:'顧客を有効化', clientsTurnOff:'顧客を無効化'
+            },
+            'zh-CN': {
+                tuningTitle:'超频与散热', cpuClockBoost:'CPU频率提升', cpuVoltage:'CPU电压',
+                gpuClockBoost:'GPU频率提升', gpuVoltage:'GPU电压', stability:'稳定性', fanCurve:'风扇曲线',
+                fanSilent:'静音', fanBalanced:'平衡', fanMax:'最高转速', powerDraw:'功耗',
+                psuCapacity:'电源容量', noPsu:'未安装电源', notInstalled:'未安装',
+                clientTypeLabel:'客户类型', clientTypeParts:'配件订单', clientTypeMonitor:'显示器订单',
+                clientTypePcBudget:'有预算电脑', clientTypePcUnlimited:'不限预算电脑',
+                clientsTurnOn:'开启客户', clientsTurnOff:'关闭客户'
+            },
+            ko: {
+                tuningTitle:'오버클럭 및 냉각', cpuClockBoost:'CPU 클럭 증가', cpuVoltage:'CPU 전압',
+                gpuClockBoost:'GPU 클럭 증가', gpuVoltage:'GPU 전압', stability:'안정성', fanCurve:'팬 곡선',
+                fanSilent:'저소음', fanBalanced:'균형', fanMax:'최대 RPM', powerDraw:'소비 전력',
+                psuCapacity:'파워 서플라이 용량', noPsu:'파워 서플라이 없음', notInstalled:'미설치',
+                clientTypeLabel:'고객 유형', clientTypeParts:'부품 주문', clientTypeMonitor:'모니터 주문',
+                clientTypePcBudget:'예산이 있는 PC', clientTypePcUnlimited:'예산 제한 없는 PC',
+                clientsTurnOn:'고객 활성화', clientsTurnOff:'고객 비활성화'
+            },
+            tr: {
+                tuningTitle:'Hız aşırtma ve soğutma', cpuClockBoost:'CPU saat hızı', cpuVoltage:'CPU voltajı',
+                gpuClockBoost:'GPU saat hızı', gpuVoltage:'GPU voltajı', stability:'Kararlılık', fanCurve:'Fan eğrisi',
+                fanSilent:'Sessiz', fanBalanced:'Dengeli', fanMax:'Maks. RPM', powerDraw:'Güç tüketimi',
+                psuCapacity:'Güç kaynağı kapasitesi', noPsu:'Güç kaynağı yok', notInstalled:'Takılı değil',
+                clientTypeLabel:'Müşteri türü', clientTypeParts:'Parça siparişi', clientTypeMonitor:'Monitör siparişi',
+                clientTypePcBudget:'Bütçeli PC', clientTypePcUnlimited:'Bütçe limiti olmayan PC',
+                clientsTurnOn:'Müşterileri aç', clientsTurnOff:'Müşterileri kapat'
+            },
+            'pt-BR': {
+                tuningTitle:'Overclock e refrigeração', cpuClockBoost:'Frequência da CPU', cpuVoltage:'Tensão da CPU',
+                gpuClockBoost:'Frequência da GPU', gpuVoltage:'Tensão da GPU', stability:'Estabilidade', fanCurve:'Curva das ventoinhas',
+                fanSilent:'Silencioso', fanBalanced:'Equilibrado', fanMax:'RPM máximo', powerDraw:'Consumo',
+                psuCapacity:'Capacidade da fonte', noPsu:'Sem fonte', notInstalled:'Não instalada',
+                clientTypeLabel:'Tipo de cliente', clientTypeParts:'Pedido de peças', clientTypeMonitor:'Pedido de monitor',
+                clientTypePcBudget:'PC com orçamento', clientTypePcUnlimited:'PC sem limite de orçamento',
+                clientsTurnOn:'Ativar clientes', clientsTurnOff:'Desativar clientes'
+            }
+        };
+        const rotulosPrincipais = {
+            pl: { temperature:'Temperatura PC', total:'Razem: {amount}', valuePc:'Wartość PC', storage:'Dysk', power:'Moc', gpu:'GPU', cpu:'CPU', ram:'RAM', disk:'Dysk', psu:'Zasilacz', caseFans:'Wentylatory obudowy', cpuCooler:'Chłodzenie CPU', noCpu:'Brak procesora', noRam:'Brak pamięci RAM', noDisk:'Brak dysku', noCaseFans:'Brak wentylatorów obudowy', noCpuCooler:'Brak chłodzenia CPU', integratedGpu:'Zintegrowana grafika (Start)', sortDefault:'Sortuj: domyślnie', sortPriceAsc:'Od najtańszej do najdroższej', sortPriceDesc:'Od najdroższej do najtańszej', sortPowerAsc:'Od najgorszej do najlepszej', sortPowerDesc:'Od najlepszej do najgorszej' },
+            en: { temperature:'PC temperature', total:'Total: {amount}', valuePc:'PC value', storage:'Drive', power:'Power', gpu:'GPU', cpu:'CPU', ram:'RAM', disk:'Drive', psu:'Power supply', caseFans:'Case fans', cpuCooler:'CPU cooling', noCpu:'No processor', noRam:'No RAM', noDisk:'No drive', noCaseFans:'No case fans', noCpuCooler:'No CPU cooler', integratedGpu:'Integrated graphics (Starter)', sortDefault:'Sort: default', sortPriceAsc:'Price: low to high', sortPriceDesc:'Price: high to low', sortPowerAsc:'Performance: low to high', sortPowerDesc:'Performance: high to low' },
+            es: { temperature:'Temperatura del PC', total:'Total: {amount}', valuePc:'Valor del PC', storage:'Disco', power:'Potencia', gpu:'GPU', cpu:'CPU', ram:'RAM', disk:'Disco', psu:'Fuente de alimentación', caseFans:'Ventiladores de caja', cpuCooler:'Refrigeración de CPU', noCpu:'Sin procesador', noRam:'Sin memoria RAM', noDisk:'Sin disco', noCaseFans:'Sin ventiladores de caja', noCpuCooler:'Sin refrigeración de CPU', integratedGpu:'Gráficos integrados (iniciales)', sortDefault:'Orden: predeterminado', sortPriceAsc:'Precio: de menor a mayor', sortPriceDesc:'Precio: de mayor a menor', sortPowerAsc:'Rendimiento: de menor a mayor', sortPowerDesc:'Rendimiento: de mayor a menor' },
+            ru: { temperature:'Температура ПК', total:'Итого: {amount}', valuePc:'Стоимость ПК', storage:'Диск', power:'Мощность', gpu:'Видеокарта', cpu:'Процессор', ram:'ОЗУ', disk:'Диск', psu:'Блок питания', caseFans:'Вентиляторы корпуса', cpuCooler:'Охлаждение CPU', noCpu:'Нет процессора', noRam:'Нет оперативной памяти', noDisk:'Нет диска', noCaseFans:'Нет корпусных вентиляторов', noCpuCooler:'Нет охлаждения CPU', integratedGpu:'Встроенная графика (стартовая)', sortDefault:'Сортировка: по умолчанию', sortPriceAsc:'Цена: по возрастанию', sortPriceDesc:'Цена: по убыванию', sortPowerAsc:'Производительность: по возрастанию', sortPowerDesc:'Производительность: по убыванию' },
+            fr: { temperature:'Température du PC', total:'Total : {amount}', valuePc:'Valeur du PC', storage:'Stockage', power:'Puissance', gpu:'GPU', cpu:'CPU', ram:'RAM', disk:'Disque', psu:'Alimentation', caseFans:'Ventilateurs du boîtier', cpuCooler:'Refroidissement CPU', noCpu:'Aucun processeur', noRam:'Aucune mémoire RAM', noDisk:'Aucun disque', noCaseFans:'Aucun ventilateur de boîtier', noCpuCooler:'Aucun refroidisseur CPU', integratedGpu:'Graphique intégré (départ)', sortDefault:'Tri : par défaut', sortPriceAsc:'Prix : croissant', sortPriceDesc:'Prix : décroissant', sortPowerAsc:'Performance : croissante', sortPowerDesc:'Performance : décroissante' },
+            de: { temperature:'PC-Temperatur', total:'Gesamt: {amount}', valuePc:'PC-Wert', storage:'Laufwerk', power:'Leistung', gpu:'GPU', cpu:'CPU', ram:'RAM', disk:'Laufwerk', psu:'Netzteil', caseFans:'Gehäuselüfter', cpuCooler:'CPU-Kühlung', noCpu:'Kein Prozessor', noRam:'Kein Arbeitsspeicher', noDisk:'Kein Laufwerk', noCaseFans:'Keine Gehäuselüfter', noCpuCooler:'Keine CPU-Kühlung', integratedGpu:'Integrierte Grafik (Start)', sortDefault:'Sortierung: Standard', sortPriceAsc:'Preis: aufsteigend', sortPriceDesc:'Preis: absteigend', sortPowerAsc:'Leistung: aufsteigend', sortPowerDesc:'Leistung: absteigend' },
+            it: { temperature:'Temperatura PC', total:'Totale: {amount}', valuePc:'Valore del PC', storage:'Unità', power:'Potenza', gpu:'GPU', cpu:'CPU', ram:'RAM', disk:'Unità', psu:'Alimentatore', caseFans:'Ventole del case', cpuCooler:'Raffreddamento CPU', noCpu:'Nessun processore', noRam:'Nessuna RAM', noDisk:'Nessuna unità', noCaseFans:'Nessuna ventola del case', noCpuCooler:'Nessun dissipatore CPU', integratedGpu:'Grafica integrata (iniziale)', sortDefault:'Ordina: predefinito', sortPriceAsc:'Prezzo: crescente', sortPriceDesc:'Prezzo: decrescente', sortPowerAsc:'Prestazioni: crescenti', sortPowerDesc:'Prestazioni: decrescenti' },
+            ar: { temperature:'حرارة الحاسوب', total:'الإجمالي: {amount}', valuePc:'قيمة الحاسوب', storage:'التخزين', power:'القوة', gpu:'بطاقة الرسوم', cpu:'المعالج', ram:'الذاكرة', disk:'القرص', psu:'مزود الطاقة', caseFans:'مراوح الصندوق', cpuCooler:'تبريد المعالج', noCpu:'لا يوجد معالج', noRam:'لا توجد ذاكرة', noDisk:'لا يوجد قرص', noCaseFans:'لا توجد مراوح للصندوق', noCpuCooler:'لا يوجد مبرد للمعالج', integratedGpu:'رسوميات مدمجة (أساسية)', sortDefault:'الترتيب: الافتراضي', sortPriceAsc:'السعر: من الأقل للأعلى', sortPriceDesc:'السعر: من الأعلى للأقل', sortPowerAsc:'الأداء: من الأقل للأعلى', sortPowerDesc:'الأداء: من الأعلى للأقل' },
+            ja: { temperature:'PC温度', total:'合計: {amount}', valuePc:'PCの価格', storage:'ストレージ', power:'性能', gpu:'GPU', cpu:'CPU', ram:'メモリ', disk:'ドライブ', psu:'電源ユニット', caseFans:'ケースファン', cpuCooler:'CPU冷却', noCpu:'CPUなし', noRam:'メモリなし', noDisk:'ドライブなし', noCaseFans:'ケースファンなし', noCpuCooler:'CPUクーラーなし', integratedGpu:'内蔵グラフィックス（初期）', sortDefault:'並べ替え: 標準', sortPriceAsc:'価格: 安い順', sortPriceDesc:'価格: 高い順', sortPowerAsc:'性能: 低い順', sortPowerDesc:'性能: 高い順' },
+            'zh-CN': { temperature:'电脑温度', total:'总计：{amount}', valuePc:'电脑价值', storage:'存储', power:'性能', gpu:'显卡', cpu:'处理器', ram:'内存', disk:'硬盘', psu:'电源', caseFans:'机箱风扇', cpuCooler:'CPU散热', noCpu:'没有处理器', noRam:'没有内存', noDisk:'没有硬盘', noCaseFans:'没有机箱风扇', noCpuCooler:'没有CPU散热器', integratedGpu:'集成显卡（初始）', sortDefault:'排序：默认', sortPriceAsc:'价格：从低到高', sortPriceDesc:'价格：从高到低', sortPowerAsc:'性能：从低到高', sortPowerDesc:'性能：从高到低' },
+            ko: { temperature:'PC 온도', total:'합계: {amount}', valuePc:'PC 가격', storage:'저장 장치', power:'성능', gpu:'그래픽 카드', cpu:'프로세서', ram:'메모리', disk:'드라이브', psu:'전원 공급 장치', caseFans:'케이스 팬', cpuCooler:'CPU 냉각', noCpu:'프로세서 없음', noRam:'메모리 없음', noDisk:'드라이브 없음', noCaseFans:'케이스 팬 없음', noCpuCooler:'CPU 쿨러 없음', integratedGpu:'내장 그래픽(기본)', sortDefault:'정렬: 기본', sortPriceAsc:'가격: 낮은 순', sortPriceDesc:'가격: 높은 순', sortPowerAsc:'성능: 낮은 순', sortPowerDesc:'성능: 높은 순' },
+            tr: { temperature:'PC sıcaklığı', total:'Toplam: {amount}', valuePc:'PC değeri', storage:'Depolama', power:'Performans', gpu:'Ekran kartı', cpu:'İşlemci', ram:'RAM', disk:'Disk', psu:'Güç kaynağı', caseFans:'Kasa fanları', cpuCooler:'CPU soğutması', noCpu:'İşlemci yok', noRam:'RAM yok', noDisk:'Disk yok', noCaseFans:'Kasa fanı yok', noCpuCooler:'CPU soğutucusu yok', integratedGpu:'Dahili grafik (başlangıç)', sortDefault:'Sıralama: varsayılan', sortPriceAsc:'Fiyat: artan', sortPriceDesc:'Fiyat: azalan', sortPowerAsc:'Performans: düşükten yükseğe', sortPowerDesc:'Performans: yüksekten düşüğe' },
+            uk: { temperature:'Температура ПК', total:'Разом: {amount}', valuePc:'Вартість ПК', storage:'Накопичувач', power:'Потужність', gpu:'Відеокарта', cpu:'Процесор', ram:'ОЗП', disk:'Диск', psu:'Блок живлення', caseFans:'Вентилятори корпусу', cpuCooler:'Охолодження CPU', noCpu:'Немає процесора', noRam:'Немає оперативної пам’яті', noDisk:'Немає диска', noCaseFans:'Немає вентиляторів корпусу', noCpuCooler:'Немає охолодження CPU', integratedGpu:'Вбудована графіка (початкова)', sortDefault:'Сортування: стандартне', sortPriceAsc:'Ціна: від дешевої до дорогої', sortPriceDesc:'Ціна: від дорогої до дешевої', sortPowerAsc:'Продуктивність: від нижчої до вищої', sortPowerDesc:'Продуктивність: від вищої до нижчої' },
+            'pt-BR': { temperature:'Temperatura do PC', total:'Total: {amount}', valuePc:'Valor do PC', storage:'Armazenamento', power:'Desempenho', gpu:'GPU', cpu:'CPU', ram:'RAM', disk:'Disco', psu:'Fonte de alimentação', caseFans:'Ventoinhas do gabinete', cpuCooler:'Refrigeração da CPU', noCpu:'Sem processador', noRam:'Sem memória RAM', noDisk:'Sem armazenamento', noCaseFans:'Sem ventoinhas no gabinete', noCpuCooler:'Sem cooler para CPU', integratedGpu:'Gráficos integrados (iniciais)', sortDefault:'Ordenar: padrão', sortPriceAsc:'Preço: crescente', sortPriceDesc:'Preço: decrescente', sortPowerAsc:'Desempenho: crescente', sortPowerDesc:'Desempenho: decrescente' }
+        };
+        Object.keys(rotulosPrincipais).forEach(kod => {
+            Object.assign(uzupelnieniaTlumaczen[kod], rotulosPrincipais[kod]);
+        });
+        Object.keys(uzupelnieniaTlumaczen).forEach(kod => {
+            Object.assign(jezyki[kod], uzupelnieniaTlumaczen[kod]);
+        });
+
         let jezyk = 'en';
         let ostatniKomunikat = { key: 'selectParts', values: {} };
 
@@ -2073,11 +2290,22 @@
             return Math.round((kwota / waluty[jezyk].rate) * 100) / 100;
         }
 
+        function maUszkodzoneKodowanie(tekst) {
+            return /(?:Ã[\u0080-\u024F]|Ä[\u0080-\u024F]|Å[\u0080-\u024F]|Â[\u0080-\u024F]|Ð[\u0080-\u024F]|Ñ[\u0080-\u024F]|â(?:€|‚)|Ă[\u0080-\u024F]|Ĺ[\u0080-\u024F])/.test(tekst);
+        }
+
         function tlumacz(klucz, wartosci) {
-            const tekst = jezyki[jezyk][klucz] || jezyki.en[klucz] || klucz;
+            let tekst = jezyki[jezyk][klucz] || jezyki.en[klucz] || klucz;
+            if (maUszkodzoneKodowanie(tekst)) {
+                tekst = jezyki.en[klucz] || klucz.replace(/([A-Z])/g, ' $1').toLowerCase();
+                if (maUszkodzoneKodowanie(tekst)) {
+                    tekst = klucz.replace(/([A-Z])/g, ' $1').toLowerCase();
+                }
+            }
             return tekst.replace(/\{(\w+)\}(?:\s*(?:zł|zÄąâ€š))?/g, (match, nazwa) => {
                 if (!wartosci || wartosci[nazwa] === undefined) return match;
-                if (['amount', 'price', 'reward'].includes(nazwa) && /zł|zÄąâ€š/.test(match)) {
+                if (['amount', 'price', 'reward'].includes(nazwa) &&
+                    (klucz === 'total' || /zł|zÄąâ€š/.test(match))) {
                     return formatMoney(Number(wartosci[nazwa]));
                 }
                 return wartosci[nazwa];
@@ -2128,11 +2356,16 @@
                 none_psu: 'noPsu', none_caseFans: 'noCaseFans', none_cpuCooler: 'noCpuCooler',
                 none_mp: 'noPanel', none_mr: 'noResolution', none_mh: 'noRefresh', none_ms: 'noStand'
             };
-            return klucze[czesc.id] ? tlumacz(klucze[czesc.id]) : czesc.n;
+            const nazwa = klucze[czesc.id] ? tlumacz(klucze[czesc.id]) : czesc.n;
+            return maUszkodzoneKodowanie(nazwa) ? jezyki.en[klucze[czesc.id]] || 'Component' : nazwa;
         }
 
         function nazwaKategorii(kategoria) {
-            const klucze = { res: 'resolution', hz: 'refreshShort' };
+            const klucze = {
+                gpu: 'gpu', cpu: 'cpu', ram: 'ram', disk: 'disk', psu: 'psu',
+                caseFans: 'caseFans', cpuCooler: 'cpuCooler', panel: 'panel',
+                res: 'resolution', hz: 'refreshShort', stand: 'standShort'
+            };
             return tlumacz(klucze[kategoria] || kategoria);
         }
 
