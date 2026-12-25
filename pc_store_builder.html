@@ -259,9 +259,19 @@
             border-radius:50%;
             background:#454d57;
             color:#c6ccd3;
-            font-size:11px;
-            line-height:15px;
+            font-size:0;
+            line-height:0;
             cursor:pointer;
+        }
+        .pc-power-button::before {
+            content:"";
+            display:block;
+            width:8px;
+            height:8px;
+            margin:4px auto 0;
+            border:1px solid currentColor;
+            border-top-color:transparent;
+            border-radius:50%;
         }
         .pc-power-button.on {
             border-color:#65e8ff;
@@ -393,22 +403,22 @@
 <body>
     <!-- watermark: natan901 -->
     <div class="title-row">
-        <h1 data-i18n="gameTitle">Ä‘Ĺşâ€“Ä„ÄŹÂ¸Ĺą PC Store Builder</h1>
+        <h1 data-i18n="gameTitle">PC Store Builder</h1>
         <a class="github-watermark" href="https://github.com/natan901" target="_blank" rel="noopener noreferrer">natan901 on GitHub</a>
     </div>
     <!-- watermark: natan901 -->
     <div id="performance-hud" aria-label="PC performance">
-        <div class="performance-line"><span data-i18n="temperature">PC temperature</span><strong id="temp-reading">35 Ă‚Â°C</strong></div>
+        <div class="performance-line"><span data-i18n="temperature">PC temperature</span><strong id="temp-reading">35 °C</strong></div>
         <!-- watermark: natan901 -->
         <span class="thermal-meter"><span id="temp-meter"></span></span>
         <!-- watermark: natan901 -->
         <div class="performance-line"><span>FPS</span><strong id="fps-reading">0</strong></div>
     </div>
         <div style="display:flex;gap:10px;margin-bottom:15px;flex-wrap:wrap;">
-        <button class="btn" id="mode-pc" onclick="setMode('pc')" style="background:#2196f3;font-size:15px;padding:10px 18px;" data-i18n="modePc">Ä‘Ĺşâ€“Ä„ÄŹÂ¸Ĺą Budowanie PC</button>
-        <button class="btn" id="mode-mon" onclick="setMode('mon')" style="background:#455a64;font-size:15px;padding:10px 18px;" data-i18n="modeMonitor">Ä‘Ĺşâ€śĹź Budowanie Monitora</button>
-            <button class="btn" id="pc-power-control" onclick="togglePcPower()" aria-pressed="false">Ă˘ĹąÂ» Power on PC</button>
-            <button class="btn" id="monitor-power-control" onclick="toggleMonitor()" aria-pressed="false">Ă˘ĹąÂ» Turn monitor on</button>
+        <button class="btn" id="mode-pc" onclick="setMode('pc')" style="background:#2196f3;font-size:15px;padding:10px 18px;" data-i18n="modePc">Build a PC</button>
+        <button class="btn" id="mode-mon" onclick="setMode('mon')" style="background:#455a64;font-size:15px;padding:10px 18px;" data-i18n="modeMonitor">Build a monitor</button>
+            <button class="btn" id="pc-power-control" onclick="togglePcPower()" aria-pressed="false">Power on PC</button>
+            <button class="btn" id="monitor-power-control" onclick="toggleMonitor()" aria-pressed="false">Turn monitor on</button>
     </div>
     <!-- watermark: natan901 -->
     <div class="top">
@@ -417,18 +427,18 @@
             <select id="language-select" onchange="setLanguage(this.value)" style="background:#252526;color:#fff;border:1px solid #444;border-radius:4px;padding:5px;">
                 <option value="pl">Polski</option>
                 <option value="en" selected>English</option>
-                <option value="es">EspaÄ‚Â±ol</option>
-                <option value="ru">ÄÂ ĹÂĹÂĹÂÄĹźÄÂ¸ÄÄ…</option>
-                <option value="fr">FranÄ‚Â§ais</option>
+                <option value="es">Español</option>
+                <option value="ru">Русский</option>
+                <option value="fr">Français</option>
                 <option value="de">Deutsch</option>
                 <option value="it">Italiano</option>
-                <option value="ar">ĹÂ§Ĺ®â€žĹÄ…ĹÂ±ĹÂ¨Ĺ®Ĺ ĹÂ©</option>
-                <option value="ja">Ä‡â€”Ä„Ä‡Ĺ›Â¬ÄŤĹžĹľ</option>
-                <option value="pt-BR">PortuguÄ‚Ĺžs (Brasil)</option>
-                <option value="zh-CN">Ă§Â®â‚¬Ă¤Ëťâ€śĂ¤Â¸Â­Ä‡â€“â€ˇ</option>
-                <option value="ko">Ă­â€˘Ĺ›Ä™ÂµÂ­Ä›â€“Â´</option>
-                <option value="tr">TÄ‚Ä˝rkÄ‚Â§e</option>
-                <option value="uk">ÄĹÄĹźĹâ‚¬ÄÂ°Ĺâ€”ÄËťĹÂĹĹšÄĹźÄÂ°</option>
+                <option value="ar">العربية</option>
+                <option value="ja">日本語</option>
+                <option value="pt-BR">Português (Brasil)</option>
+                <option value="zh-CN">简体中文</option>
+                <option value="ko">한국어</option>
+                <option value="tr">Türkçe</option>
+                <option value="uk">Українська</option>
             </select>
         </label>
         <!-- watermark: natan901 -->
@@ -473,7 +483,7 @@
                     </div>
                     <div class="pc-front">
                         <button class="pc-power-button" id="pc-power-button" type="button"
-                            onclick="togglePcPower()" aria-label="Power on PC" title="Power on PC">Ă˘ĹąÂ»</button>
+                            onclick="togglePcPower()" aria-label="Power on PC" title="Power on PC"></button>
                         <span class="pc-fan"></span>
                         <span class="pc-fan"></span>
                     </div>
@@ -548,12 +558,12 @@
             <div class="log" id="log" data-i18n="selectParts">Wybierz czĂ„â„˘Äąâ€şci ze sklepu obok!</div>
             <!-- watermark: natan901 -->
             <div class="log" id="client-panel" role="region" aria-live="polite" aria-label="Client ticket"></div>
-            <h2 style="margin-top:20px">Ä‘Ĺşâ€śÂ¦ <span data-i18n="inventory">Magazyn</span></h2>
-            <div id="inv">Brak czĂ„â„˘Äąâ€şci w magazynie.</div>
+            <h2 style="margin-top:20px"><span data-i18n="inventory">Inventory</span></h2>
+            <div id="inv">Inventory is empty.</div>
         </div>
         <div class="box">
                         <h2>
-                <span>Ä‘Ĺşâ€şâ€™ <span data-i18n="shop">Sklep z PodzespoÄąâ€šami</span></span>
+                <span><span data-i18n="shop">Parts shop</span></span>
                 <select id="sort-sel" onchange="ui()" style="background:#252526;color:#fff;border:1px solid #444;border-radius:5px;padding:5px 8px;font-size:13px;cursor:pointer;">
                     <option value="def" data-i18n="sortDefault">Sortuj: DomyÄąâ€şlnie</option>
                     <option value="p-asc" data-i18n="sortPriceAsc">Od najtaÄąâ€žszej do najdroÄąÄ˝szej</option>
@@ -1805,6 +1815,212 @@
         Object.keys(tlumaczeniaKlientow).forEach(kod => {
             Object.assign(jezyki[kod], tlumaczeniaKlientow[kod], tlumaczeniaBiletowKlientow[kod], tlumaczeniaTypowKlienta[kod]);
         });
+
+        function naprawKodowanieTekstu(tekst) {
+            if (typeof tekst !== 'string') return tekst;
+            const naprawy = [
+                ['ÄąÄ˝', 'ż'], ['ÄąÄ…', 'ą'], ['Äąâ€š', 'ł'], ['ÄąĹź', 'ź'],
+                ['Äąâ€ş', 'ś'], ['ÄąÄľ', 'ń'], ['Ä„â€ˇ', 'ć'], ['ÄąĹˇ', 'ś'],
+                ['Ä‚Ĺ‚', 'ó'], ['Ä„Ä…', 'ę'], ['Ä‚Ĺˇ', 'ż'], ['Ä‚Â´', 'ô'],
+                ['Ä‚Â©', 'é'], ['Ä‚Â¨', 'è'], ['Ä‚Âª', 'ê'], ['Ä‚Â§', 'ç'],
+                ['Ä‚Ë‡', 'à'], ['Ä‚Â¤', 'ä'], ['Ä‚Â¶', 'ö'], ['Ä‚Â¼', 'ü'],
+                ['Ä‚Â±', 'ñ'], ['Ä‚Â­', 'í'], ['Ä‚Âº', 'ú'], ['Ä‚Â°', '°'],
+                ['Ä‚Â¡', '¡'], ['Ă‚Ë‡', '¿'], ['Ä‚Ä˝', 'ı'], ['ÄąĹş', 'ş'],
+                ['ÄąÄ…', 'ą'], ['Äąâ€š', 'ł'], ['Äąâ€ž', 'ż'], ['ÄąË‡', 'ż'],
+                ['Ă„â„˘', 'ę'], ['Ă„â€ˇ', 'ć'], ['Ă„Â…', 'ą'], ['Ă„Â±', 'ń'],
+                ['Ă„Â¶', 'ó'], ['Ă„Ë‡', 'ł'], ['Ă„Ĺş', 'ś'], ['Ă„Ĺˇ', 'ż'],
+                ['Ă˘ÂĹľ', '∞'], ['Ă˘Ĺ›â€¦', '✅'], ['Ă˘ĹąÂ»', '⏻'],
+                ['Ă˘â‚¬Ë', '•'], ['ÄąĹ‚', 'ł'], ['ÄąÂ»', 'ź'],
+                ['Ä‘Ĺşâ€“Ä„ÄŹÂ¸Ĺą', '🖥️'], ['Ä‘Ĺşâ€śĹź', '🖥️'], ['Ä‘ĹşĹˇâ‚¬', '📊'],
+                ['Ä‘Ĺşâ€ťĹ¤', '🔍'], ['Ä‘Ĺşâ€™Âµ', '💵'], ['Ä‘Ĺşâ€śÂ¤', '📦'],
+                ['Ä‘ĹşĹşË', '🖥️'], ['Ä‘Ĺşâ€ťÂ´', '🛠️'], ['zÄąâ€š', 'zł'],
+                ['zÄ‚Ĺ‚', 'zł'], ['Ă˘Ĺ—', '—'], ['Ă˘â‚¬â„˘', "'"],
+                ['Ă˘â‚¬Â¦', '…'], ['Ă˘â‚¬â€ť', '–'], ['Ă˘â‚¬Â°', '‰']
+            ];
+            let wynik = tekst;
+            naprawy.forEach(([zle, dobre]) => {
+                wynik = wynik.split(zle).join(dobre);
+            });
+            return wynik.replace(/�/g, '');
+        }
+
+        Object.keys(jezyki).forEach(kod => {
+            Object.keys(jezyki[kod]).forEach(klucz => {
+                jezyki[kod][klucz] = naprawKodowanieTekstu(jezyki[kod][klucz]);
+            });
+        });
+        const czysteAngielskie = Object.assign({}, jezyki.en);
+        Object.keys(jezyki).forEach(kod => {
+            jezyki[kod] = Object.assign({}, czysteAngielskie, jezyki[kod]);
+        });
+
+        const czysteTlumaczenia = {
+            pl: {
+                gameTitle: 'PC Store Builder', language: 'Język', modePc: 'Budowanie PC', modeMonitor: 'Budowanie monitora',
+                budget: 'Budżet', setBudget: 'Ustaw', budgetOff: 'Wyłącz budżet (∞)', budgetOn: 'Włącz budżet (∞)',
+                valuePc: 'Wartość PC', power: 'Moc', storage: 'Dysk', buildPc: 'Twój PC', buildMonitor: 'Twój monitor',
+                gpu: 'GPU', cpu: 'CPU', ram: 'RAM', disk: 'Dysk', panel: 'Matryca', resolution: 'Rozdzielczość',
+                refresh: 'Częstotliwość odświeżania (Hz)', refreshShort: 'Odświeżanie', stand: 'Podstawa / obudowa', standShort: 'Podstawa',
+                remove: 'Wyjmij', benchmark: 'Uruchom test wydajności', selectParts: 'Wybierz części ze sklepu obok!',
+                inventory: 'Magazyn', emptyInventory: 'Brak części w magazynie.', shop: 'Sklep z podzespołami',
+                sortDefault: 'Sortuj: domyślnie', sortPriceAsc: 'Od najtańszej do najdroższej',
+                sortPriceDesc: 'Od najdroższej do najtańszej', sortPowerAsc: 'Od najgorszej do najlepszej',
+                sortPowerDesc: 'Od najlepszej do najgorszej', searchPlaceholder: 'Szukaj części po nazwie (np. RTX 4070, Ryzen 7, DDR5, M.2)...',
+                points: 'pkt', equipped: 'Zainstalowano', sell: 'Sprzedaj (+{amount} zł)', delete: 'Usuń', equip: 'Zamontuj',
+                pc: 'PC', monitor: 'Monitor', noCpu: 'Brak procesora', noRam: 'Brak pamięci RAM',
+                noDisk: 'Brak dysku', noPanel: 'Brak matrycy', noResolution: 'Brak rozdzielczości',
+                noRefresh: 'Brak częstotliwości odświeżania', noStand: 'Brak podstawy', integratedGpu: 'Zintegrowana grafika (Start)',
+                monitorOff: 'Monitor jest wyłączony', monitorOn: 'Włącz monitor', monitorPowerOff: 'Wyłącz monitor',
+                noSignal: 'Brak sygnału', monitorNeeds: 'Dodaj matrycę, rozdzielczość i częstotliwość odświeżania.',
+                desktop: 'Pulpit', taskbar: 'Pasek zadań', notes: 'Notatnik', notesPlaceholder: 'Zacznij pisać...',
+                calculator: 'Kalkulator', colorTest: 'Test kolorów', nextColor: 'Następny kolor',
+                colorRed: 'Czerwony', colorGreen: 'Zielony', colorBlue: 'Niebieski', colorWhite: 'Biały', colorBlack: 'Czarny',
+                decimal: ',', error: 'Błąd', documentTitle: 'PC Store Builder'
+            },
+            es: {
+                gameTitle: 'Magnate de PC', language: 'Idioma', modePc: 'Montar PC', modeMonitor: 'Montar monitor',
+                budget: 'Presupuesto', setBudget: 'Establecer', budgetOff: 'Desactivar presupuesto (∞)', budgetOn: 'Activar presupuesto (∞)',
+                valuePc: 'Valor del PC', power: 'Potencia', storage: 'Disco', buildPc: 'Tu PC', buildMonitor: 'Tu monitor',
+                remove: 'Retirar', benchmark: 'Ejecutar prueba de rendimiento', selectParts: 'Elige componentes de la tienda.',
+                inventory: 'Inventario', emptyInventory: 'El inventario está vacío.', shop: 'Tienda de componentes',
+                searchPlaceholder: 'Buscar componentes por nombre...', points: 'pts', equipped: 'Instalado',
+                monitorOff: 'El monitor está apagado', monitorOn: 'Encender monitor', monitorPowerOff: 'Apagar monitor',
+                noSignal: 'Sin señal', desktop: 'Escritorio', taskbar: 'Escritorio', notes: 'Bloc de notas',
+                calculator: 'Calculadora', colorTest: 'Prueba de color', nextColor: 'Siguiente color',
+                error: 'Error', documentTitle: 'Magnate de PC'
+            },
+            fr: {
+                gameTitle: 'Tycoon constructeur de PC', language: 'Langue', modePc: 'Construire un PC', modeMonitor: 'Construire un écran',
+                budget: 'Budget', setBudget: 'Définir', budgetOff: 'Désactiver le budget (∞)', budgetOn: 'Activer le budget (∞)',
+                valuePc: 'Valeur du PC', power: 'Puissance', storage: 'Stockage', buildPc: 'Votre PC', buildMonitor: 'Votre écran',
+                remove: 'Retirer', benchmark: 'Lancer le test de performance', selectParts: 'Choisissez des composants dans la boutique.',
+                inventory: 'Inventaire', emptyInventory: 'Votre inventaire est vide.', shop: 'Boutique de composants',
+                searchPlaceholder: 'Rechercher un composant...', points: 'pts', equipped: 'Installé',
+                monitorOff: 'L’écran est éteint', monitorOn: 'Allumer l’écran', monitorPowerOff: 'Éteindre l’écran',
+                noSignal: 'Aucun signal', desktop: 'Bureau', taskbar: 'Bureau', notes: 'Bloc-notes',
+                calculator: 'Calculatrice', colorTest: 'Test des couleurs', nextColor: 'Couleur suivante',
+                error: 'Erreur', documentTitle: 'Tycoon constructeur de PC'
+            },
+            de: {
+                gameTitle: 'PC-Bau-Tycoon', language: 'Sprache', modePc: 'PC bauen', modeMonitor: 'Monitor bauen',
+                budget: 'Budget', setBudget: 'Festlegen', budgetOff: 'Budget deaktivieren (∞)', budgetOn: 'Budget aktivieren (∞)',
+                valuePc: 'PC-Wert', power: 'Leistung', storage: 'Laufwerk', buildPc: 'Dein PC', buildMonitor: 'Dein Monitor',
+                remove: 'Ausbauen', benchmark: 'Leistungstest starten', selectParts: 'Wähle Teile im Shop aus!',
+                inventory: 'Lager', emptyInventory: 'Dein Lager ist leer.', shop: 'Komponentenshop',
+                searchPlaceholder: 'Teile suchen...', points: 'Pkt.', equipped: 'Eingebaut',
+                monitorOff: 'Der Monitor ist ausgeschaltet', monitorOn: 'Monitor einschalten', monitorPowerOff: 'Monitor ausschalten',
+                noSignal: 'Kein Signal', desktop: 'Desktop', taskbar: 'Desktop', notes: 'Editor',
+                calculator: 'Taschenrechner', colorTest: 'Farbtest', nextColor: 'Nächste Farbe',
+                error: 'Fehler', documentTitle: 'PC-Bau-Tycoon'
+            },
+            it: {
+                gameTitle: 'Tycoon assemblaggio PC', language: 'Lingua', modePc: 'Assembla un PC', modeMonitor: 'Assembla un monitor',
+                budget: 'Budget', setBudget: 'Imposta', budgetOff: 'Disattiva budget (∞)', budgetOn: 'Attiva budget (∞)',
+                valuePc: 'Valore del PC', power: 'Potenza', storage: 'Unità', buildPc: 'Il tuo PC', buildMonitor: 'Il tuo monitor',
+                remove: 'Rimuovi', benchmark: 'Avvia test prestazioni', selectParts: 'Scegli i componenti dal negozio!',
+                inventory: 'Inventario', emptyInventory: 'L’inventario è vuoto.', shop: 'Negozio componenti',
+                searchPlaceholder: 'Cerca componenti...', points: 'punti', equipped: 'Installato',
+                monitorOff: 'Il monitor è spento', monitorOn: 'Accendi il monitor', monitorPowerOff: 'Spegni il monitor',
+                noSignal: 'Nessun segnale', desktop: 'Desktop', taskbar: 'Desktop', notes: 'Blocco note',
+                calculator: 'Calcolatrice', colorTest: 'Test colori', nextColor: 'Colore successivo',
+                error: 'Errore', documentTitle: 'Tycoon assemblaggio PC'
+            },
+            ar: {
+                gameTitle: 'باني متجر الحاسوب', language: 'اللغة', modePc: 'بناء حاسوب', modeMonitor: 'بناء شاشة',
+                budget: 'الميزانية', setBudget: 'تعيين', budgetOff: 'تعطيل الميزانية (∞)', budgetOn: 'تفعيل الميزانية (∞)',
+                valuePc: 'قيمة الحاسوب', power: 'القوة', storage: 'محرك الأقراص', buildPc: 'حاسوبك', buildMonitor: 'شاشتك',
+                remove: 'إزالة', benchmark: 'تشغيل اختبار الأداء', selectParts: 'اختر القطع من المتجر.',
+                inventory: 'المخزون', emptyInventory: 'المخزون فارغ.', shop: 'متجر القطع',
+                searchPlaceholder: 'البحث عن القطع...', points: 'نقاط', equipped: 'تم التركيب',
+                monitorOff: 'الشاشة مطفأة', monitorOn: 'تشغيل الشاشة', monitorPowerOff: 'إطفاء الشاشة',
+                noSignal: 'لا توجد إشارة', desktop: 'سطح المكتب', notes: 'المفكرة', calculator: 'آلة حاسبة',
+                error: 'خطأ', documentTitle: 'باني متجر الحاسوب'
+            },
+            ru: {
+                gameTitle: 'Конструктор ПК', language: 'Язык', modePc: 'Сборка ПК', modeMonitor: 'Сборка монитора',
+                budget: 'Бюджет', setBudget: 'Установить', budgetOff: 'Отключить бюджет (∞)', budgetOn: 'Включить бюджет (∞)',
+                valuePc: 'Стоимость ПК', power: 'Мощность', storage: 'Диск', buildPc: 'Ваш ПК', buildMonitor: 'Ваш монитор',
+                remove: 'Убрать', benchmark: 'Запустить тест производительности', selectParts: 'Выберите комплектующие в магазине.',
+                inventory: 'Инвентарь', emptyInventory: 'Инвентарь пуст.', shop: 'Магазин комплектующих',
+                searchPlaceholder: 'Поиск комплектующих...', points: 'очк.', equipped: 'Установлено',
+                monitorOff: 'Монитор выключен', monitorOn: 'Включить монитор', monitorPowerOff: 'Выключить монитор',
+                noSignal: 'Нет сигнала', desktop: 'Рабочий стол', taskbar: 'Панель задач', notes: 'Блокнот',
+                calculator: 'Калькулятор', error: 'Ошибка', documentTitle: 'Конструктор ПК'
+            },
+            uk: {
+                gameTitle: 'Конструктор ПК', language: 'Мова', modePc: 'Зібрати ПК', modeMonitor: 'Зібрати монітор',
+                budget: 'Бюджет', setBudget: 'Встановити', budgetOff: 'Вимкнути бюджет (∞)', budgetOn: 'Увімкнути бюджет (∞)',
+                valuePc: 'Вартість ПК', power: 'Потужність', storage: 'Диск', buildPc: 'Ваш ПК', buildMonitor: 'Ваш монітор',
+                remove: 'Вийняти', benchmark: 'Запустити тест продуктивності', selectParts: 'Оберіть комплектуючі в магазині.',
+                inventory: 'Інвентар', emptyInventory: 'Інвентар порожній.', shop: 'Магазин комплектуючих',
+                searchPlaceholder: 'Пошук комплектуючих...', points: 'очк.', equipped: 'Встановлено',
+                monitorOff: 'Монітор вимкнено', monitorOn: 'Увімкнути монітор', monitorPowerOff: 'Вимкнути монітор',
+                noSignal: 'Немає сигналу', desktop: 'Робочий стіл', notes: 'Нотатник',
+                calculator: 'Калькулятор', error: 'Помилка', documentTitle: 'Конструктор ПК'
+            },
+            ja: {
+                gameTitle: 'PCストアビルダー', language: '言語', modePc: 'PCを組み立てる', modeMonitor: 'モニターを組み立てる',
+                budget: '予算', setBudget: '設定', budgetOff: '予算を無効化 (∞)', budgetOn: '予算を有効化 (∞)',
+                valuePc: 'PCの価格', power: '性能', storage: 'ストレージ', buildPc: 'あなたのPC', buildMonitor: 'あなたのモニター',
+                remove: '取り外す', benchmark: '性能テストを開始', selectParts: 'ショップから部品を選んでください。',
+                inventory: 'インベントリ', emptyInventory: 'インベントリは空です。', shop: '部品ショップ',
+                searchPlaceholder: '部品を検索...', points: 'ポイント', equipped: '装着済み',
+                monitorOff: 'モニターはオフです', monitorOn: 'モニターをオン', monitorPowerOff: 'モニターをオフ',
+                noSignal: '信号なし', desktop: 'デスクトップ', notes: 'メモ帳', calculator: '電卓',
+                error: 'エラー', documentTitle: 'PCストアビルダー'
+            },
+            'zh-CN': {
+                gameTitle: 'PC商店建造器', language: '语言', modePc: '组装电脑', modeMonitor: '组装显示器',
+                budget: '预算', setBudget: '设置', budgetOff: '关闭预算 (∞)', budgetOn: '开启预算 (∞)',
+                valuePc: '电脑价值', power: '性能', storage: '存储', buildPc: '你的电脑', buildMonitor: '你的显示器',
+                remove: '卸下', benchmark: '运行性能测试', selectParts: '请从商店选择配件。',
+                inventory: '库存', emptyInventory: '库存为空。', shop: '配件商店',
+                searchPlaceholder: '搜索配件...', points: '分', equipped: '已安装',
+                monitorOff: '显示器已关闭', monitorOn: '打开显示器', monitorPowerOff: '关闭显示器',
+                noSignal: '无信号', desktop: '桌面', notes: '记事本', calculator: '计算器',
+                error: '错误', documentTitle: 'PC商店建造器'
+            },
+            ko: {
+                gameTitle: 'PC 스토어 빌더', language: '언어', modePc: 'PC 조립', modeMonitor: '모니터 조립',
+                budget: '예산', setBudget: '설정', budgetOff: '예산 끄기 (∞)', budgetOn: '예산 켜기 (∞)',
+                valuePc: 'PC 가격', power: '성능', storage: '드라이브', buildPc: '내 PC', buildMonitor: '내 모니터',
+                remove: '제거', benchmark: '성능 테스트 실행', selectParts: '상점에서 부품을 선택하세요.',
+                inventory: '보관함', emptyInventory: '보관함이 비었습니다.', shop: '부품 상점',
+                searchPlaceholder: '부품 검색...', points: '점', equipped: '설치됨',
+                monitorOff: '모니터가 꺼져 있습니다', monitorOn: '모니터 켜기', monitorPowerOff: '모니터 끄기',
+                noSignal: '신호 없음', desktop: '바탕 화면', notes: '메모장', calculator: '계산기',
+                error: '오류', documentTitle: 'PC 스토어 빌더'
+            },
+            tr: {
+                gameTitle: 'PC Mağaza Oluşturucu', language: 'Dil', modePc: 'PC Oluştur', modeMonitor: 'Monitör Oluştur',
+                budget: 'Bütçe', setBudget: 'Ayarla', budgetOff: 'Bütçeyi kapat (∞)', budgetOn: 'Bütçeyi aç (∞)',
+                remove: 'Çıkar', benchmark: 'Performans testini başlat', selectParts: 'Mağazadan parçaları seçin.',
+                inventory: 'Envanter', emptyInventory: 'Envanteriniz boş.', shop: 'Parça mağazası',
+                searchPlaceholder: 'Parça ara...', points: 'puan', equipped: 'Takılı',
+                monitorOff: 'Monitör kapalı', monitorOn: 'Monitörü aç', monitorPowerOff: 'Monitörü kapat',
+                noSignal: 'Sinyal yok', desktop: 'Masaüstü', notes: 'Not defteri', calculator: 'Hesap makinesi',
+                error: 'Hata', documentTitle: 'PC Mağaza Oluşturucu'
+            },
+            'pt-BR': {
+                gameTitle: 'Construtor de PC', language: 'Idioma', modePc: 'Montar PC', modeMonitor: 'Montar monitor',
+                budget: 'Orçamento', setBudget: 'Definir', budgetOff: 'Desativar orçamento (∞)', budgetOn: 'Ativar orçamento (∞)',
+                remove: 'Remover', benchmark: 'Executar teste de desempenho', selectParts: 'Escolha peças na loja.',
+                inventory: 'Inventário', emptyInventory: 'Seu inventário está vazio.', shop: 'Loja de peças',
+                searchPlaceholder: 'Buscar peças...', points: 'pts', equipped: 'Instalado',
+                monitorOff: 'O monitor está desligado', monitorOn: 'Ligar monitor', monitorPowerOff: 'Desligar monitor',
+                noSignal: 'Sem sinal', desktop: 'Área de trabalho', notes: 'Bloco de notas', calculator: 'Calculadora',
+                error: 'Erro', documentTitle: 'Construtor de PC'
+            }
+        };
+        Object.keys(czysteTlumaczenia).forEach(kod => {
+            Object.assign(jezyki[kod], czysteTlumaczenia[kod]);
+        });
+        Object.keys(jezyki).forEach(kod => {
+            if (kod !== 'en') {
+                jezyki[kod] = Object.assign({}, czysteAngielskie, czysteTlumaczenia[kod] || {});
+            }
+        });
+
         let jezyk = 'en';
         let ostatniKomunikat = { key: 'selectParts', values: {} };
 
@@ -1845,9 +2061,9 @@
 
         function tlumacz(klucz, wartosci) {
             const tekst = jezyki[jezyk][klucz] || jezyki.en[klucz] || klucz;
-            return tekst.replace(/\{(\w+)\}(?: zÄąâ€š)?/g, (match, nazwa) => {
+            return tekst.replace(/\{(\w+)\}(?:\s*(?:zł|zÄąâ€š))?/g, (match, nazwa) => {
                 if (!wartosci || wartosci[nazwa] === undefined) return match;
-                if (['amount', 'price', 'reward'].includes(nazwa) && match.slice(-3) === ' zÄąâ€š') {
+                if (['amount', 'price', 'reward'].includes(nazwa) && /zł|zÄąâ€š/.test(match)) {
                     return formatMoney(Number(wartosci[nazwa]));
                 }
                 return wartosci[nazwa];
@@ -1874,6 +2090,9 @@
             if (!jezyki[kod]) return;
             const bladKalkulatora = wynikKalkulatora === jezyki[jezyk].error;
             jezyk = kod;
+            try {
+                localStorage.setItem('pcStoreBuilderLanguage', kod);
+            } catch (_) {}
             if (bladKalkulatora) wynikKalkulatora = tlumacz('error');
             document.documentElement.lang = kod;
             document.documentElement.dir = kod === 'ar' ? 'rtl' : 'ltr';
@@ -2905,7 +3124,7 @@
             const fps = document.getElementById('fps-reading');
             const throttleTemperature = getThrottleTemperature();
             if (reading && meter) {
-                reading.textContent = Math.round(pcTemperature) + ' Ă‚Â°C';
+                reading.textContent = Math.round(pcTemperature) + ' °C';
                 reading.className = pcTemperature >= throttleTemperature ? 'hot'
                     : pcTemperature >= 65 ? 'warm' : '';
                 meter.style.width = Math.min(100, pcTemperature) + '%';
@@ -3421,7 +3640,7 @@
     </style>
     <script>
         document.getElementById('slots-mon').insertAdjacentHTML('afterbegin',
-            '<div id="mview"><div id="mscr"></div><button id="power-control" onclick="toggleMonitor()">Ă˘ĹąÂ» WyÄąâ€šĂ„â€¦cz monitor</button>' +
+            '<div id="mview"><div id="mscr"></div><button id="power-control" onclick="toggleMonitor()">Wyłącz monitor</button>' +
             '<div id="mleg"></div><div id="mbase"></div></div>');
 
         let wlaczony = false;
@@ -4382,7 +4601,7 @@
                 ekran.innerHTML = '<div class="monitor-message">' + message + '</div>';
             }
             const desktopSpec = el('desktop-spec');
-            if (desktopSpec) desktopSpec.textContent = tlumacz('desktop') + ' Ă˘â‚¬Ë ' + activeResolution.n + ' Ă˘â‚¬Ë ' + hz + ' Hz';
+            if (desktopSpec) desktopSpec.textContent = tlumacz('desktop') + ' • ' + activeResolution.n + ' • ' + hz + ' Hz';
 
             const monitorPowerLabel = tlumacz(wlaczony ? 'monitorPowerOff' : 'monitorOn');
             el('power-control').textContent = monitorPowerLabel;
@@ -4401,7 +4620,19 @@
         const staryUi = ui;
         ui = function () { staryUi(); rysujMonitor(); };
         ui();
-        setLanguage('en');
+        let startLanguage = 'en';
+        try {
+            startLanguage = localStorage.getItem('pcStoreBuilderLanguage') || startLanguage;
+        } catch (_) {}
+        if (!jezyki[startLanguage]) {
+            const browserLanguage = (navigator.language || 'en').toLowerCase();
+            const matchingLanguage = Object.keys(jezyki).find(kod =>
+                browserLanguage === kod.toLowerCase() ||
+                browserLanguage.startsWith(kod.toLowerCase() + '-')
+            );
+            startLanguage = matchingLanguage || 'en';
+        }
+        setLanguage(startLanguage);
         setInterval(coolPc, 1000);
     </script>
 </body>
