@@ -451,7 +451,7 @@
             </select>
         </label>
         <button class="btn" id="client-toggle" onclick="toggleClients()"></button>
-        <div><span data-i18n="budget">BudÄąÄ˝et</span>: <span style="color:#4caf50" id="m">20000 zÄąâ€š</span></div>
+        <div><span data-i18n="budget">Budżet</span>: <span style="color:#4caf50" id="m">20000 zł</span></div>
         <!-- watermark: natan901 -->
         <div class="bctrl" id="bbox">
             <!-- watermark: natan901 -->
@@ -459,15 +459,15 @@
             <span class="currency-code" id="cash-currency">PLN</span>
             <button class="btn" id="cash-set" style="background:#2e7d32" onclick="setCash()" data-i18n="setBudget">Ustaw</button>
         </div>
-        <button class="btn" style="background:#455a64" id="bunlim" onclick="toggleUnlim()" data-i18n="budgetOff">WyÄąâ€šĂ„â€¦cz budÄąÄ˝et (Ă˘ÂĹľ)</button>
-        <div><span data-i18n="valuePc">WartoÄąâ€şĂ„â€ˇ PC</span>: <span style="color:#e91e63" id="val">0 zÄąâ€š</span></div>
+        <button class="btn" style="background:#455a64" id="bunlim" onclick="toggleUnlim()" data-i18n="budgetOff">Wyłącz budżet (∞)</button>
+        <div><span data-i18n="valuePc">Wartość PC</span>: <span style="color:#e91e63" id="val">0 zł</span></div>
         <div><span data-i18n="power">Moc</span>: <span style="color:#ff9800" id="p">0 pkt</span></div>
         <div><span data-i18n="storage">Dysk</span>: <span style="color:#00d2ff" id="b">x1.0</span></div>
     </div>
     <!-- watermark: natan901 -->
     <div class="wrap">
         <div class="box">
-                      <h2><span id="build-title">Twoja Obudowa PC</span><span style="color:#4caf50;font-size:15px" id="vbox">0 zÄąâ€š</span></h2>
+                      <h2><span id="build-title">Twoja Obudowa PC</span><span style="color:#4caf50;font-size:15px" id="vbox">0 zł</span></h2>
             <!-- watermark: natan901 -->
             <div class="pc-preview" id="pc-visual" role="group" aria-label="PC build preview">
                 <!-- watermark: natan901 -->
@@ -491,13 +491,13 @@
             </div>
             <!-- watermark: natan901 -->
             <div id="slots-pc">
-                      <div class="slot"><div><small data-i18n="gpu">GPU</small><strong id="sgpu">-</strong></div><div><span style="color:#4caf50;font-weight:bold" id="pgpu">0 zÄąâ€š</span><button class="btn sell" id="ugpu" onclick="unequip('gpu')" style="padding:4px 8px;font-size:12px;" data-i18n="remove">Wyjmij</button></div></div>
-            <div class="slot"><div><small data-i18n="cpu">CPU</small><strong id="scpu">-</strong></div><div><span style="color:#4caf50;font-weight:bold" id="pcpu">0 zÄąâ€š</span><button class="btn sell" id="ucpu" onclick="unequip('cpu')" style="padding:4px 8px;font-size:12px;" data-i18n="remove">Wyjmij</button></div></div>
-            <div class="slot"><div><small data-i18n="ram">RAM</small><strong id="sram">-</strong></div><div><span style="color:#4caf50;font-weight:bold" id="pram">0 zÄąâ€š</span><button class="btn sell" id="uram" onclick="unequip('ram')" style="padding:4px 8px;font-size:12px;" data-i18n="remove">Wyjmij</button></div></div>
-            <div class="slot"><div><small data-i18n="disk">DYSK</small><strong id="sdisk">-</strong></div><div><span style="color:#4caf50;font-weight:bold" id="pdisk">0 zÄąâ€š</span><button class="btn sell" id="udisk" onclick="unequip('disk')" style="padding:4px 8px;font-size:12px;" data-i18n="remove">Wyjmij</button></div></div>
-            <div class="slot"><div><small data-i18n="psu">Power supply</small><strong id="spsu">-</strong></div><div><span style="color:#4caf50;font-weight:bold" id="ppsu">0 zÄąâ€š</span><button class="btn sell" id="upsu" onclick="unequip('psu')" style="padding:4px 8px;font-size:12px;" data-i18n="remove">Remove</button></div></div>
-            <div class="slot"><div><small data-i18n="caseFans">Case fans</small><strong id="scaseFans">-</strong></div><div><span style="color:#4caf50;font-weight:bold" id="pcaseFans">0 zÄąâ€š</span><button class="btn sell" id="ucaseFans" onclick="unequip('caseFans')" style="padding:4px 8px;font-size:12px;" data-i18n="remove">Remove</button></div></div>
-            <div class="slot"><div><small data-i18n="cpuCooler">CPU cooling</small><strong id="scpuCooler">-</strong></div><div><span style="color:#4caf50;font-weight:bold" id="pcpuCooler">0 zÄąâ€š</span><button class="btn sell" id="ucpuCooler" onclick="unequip('cpuCooler')" style="padding:4px 8px;font-size:12px;" data-i18n="remove">Remove</button></div></div>
+                      <div class="slot"><div><small data-i18n="gpu">GPU</small><strong id="sgpu">-</strong></div><div><span style="color:#4caf50;font-weight:bold" id="pgpu">0 zł</span><button class="btn sell" id="ugpu" onclick="unequip('gpu')" style="padding:4px 8px;font-size:12px;" data-i18n="remove">Wyjmij</button></div></div>
+            <div class="slot"><div><small data-i18n="cpu">CPU</small><strong id="scpu">-</strong></div><div><span style="color:#4caf50;font-weight:bold" id="pcpu">0 zł</span><button class="btn sell" id="ucpu" onclick="unequip('cpu')" style="padding:4px 8px;font-size:12px;" data-i18n="remove">Wyjmij</button></div></div>
+            <div class="slot"><div><small data-i18n="ram">RAM</small><strong id="sram">-</strong></div><div><span style="color:#4caf50;font-weight:bold" id="pram">0 zł</span><button class="btn sell" id="uram" onclick="unequip('ram')" style="padding:4px 8px;font-size:12px;" data-i18n="remove">Wyjmij</button></div></div>
+            <div class="slot"><div><small data-i18n="disk">DYSK</small><strong id="sdisk">-</strong></div><div><span style="color:#4caf50;font-weight:bold" id="pdisk">0 zł</span><button class="btn sell" id="udisk" onclick="unequip('disk')" style="padding:4px 8px;font-size:12px;" data-i18n="remove">Wyjmij</button></div></div>
+            <div class="slot"><div><small data-i18n="psu">Zasilacz</small><strong id="spsu">-</strong></div><div><span style="color:#4caf50;font-weight:bold" id="ppsu">0 zł</span><button class="btn sell" id="upsu" onclick="unequip('psu')" style="padding:4px 8px;font-size:12px;" data-i18n="remove">Wyjmij</button></div></div>
+            <div class="slot"><div><small data-i18n="caseFans">Wentylatory obudowy</small><strong id="scaseFans">-</strong></div><div><span style="color:#4caf50;font-weight:bold" id="pcaseFans">0 zł</span><button class="btn sell" id="ucaseFans" onclick="unequip('caseFans')" style="padding:4px 8px;font-size:12px;" data-i18n="remove">Wyjmij</button></div></div>
+            <div class="slot"><div><small data-i18n="cpuCooler">Chłodzenie CPU</small><strong id="scpuCooler">-</strong></div><div><span style="color:#4caf50;font-weight:bold" id="pcpuCooler">0 zł</span><button class="btn sell" id="ucpuCooler" onclick="unequip('cpuCooler')" style="padding:4px 8px;font-size:12px;" data-i18n="remove">Wyjmij</button></div></div>
             <!-- watermark: natan901 -->
             <section class="overclock-panel" id="overclock-panel" aria-label="CPU and GPU tuning">
                 <h3 data-i18n="tuningTitle">Overclocking &amp; cooling</h3>
@@ -549,13 +549,13 @@
                         </div>
             <!-- watermark: natan901 -->
             <div id="slots-mon" style="display:none;">
-                <div class="slot"><div><small data-i18n="panel">MATRYCA</small><strong id="spanel">-</strong></div><div><span style="color:#4caf50;font-weight:bold" id="ppanel">0 zÄąâ€š</span><button class="btn sell" id="upanel" onclick="unequip('panel')" style="padding:4px 8px;font-size:12px;" data-i18n="remove">Wyjmij</button></div></div>
-                <div class="slot"><div><small data-i18n="resolution">ROZDZIELCZOÄąĹˇĂ„â€ </small><strong id="sres">-</strong></div><div><span style="color:#4caf50;font-weight:bold" id="pres">0 zÄąâ€š</span><button class="btn sell" id="ures" onclick="unequip('res')" style="padding:4px 8px;font-size:12px;" data-i18n="remove">Wyjmij</button></div></div>
-                <div class="slot"><div><small data-i18n="refresh">ODÄąĹˇWIEÄąÂ»ANIE (Hz)</small><strong id="shz">-</strong></div><div><span style="color:#4caf50;font-weight:bold" id="phz">0 zÄąâ€š</span><button class="btn sell" id="uhz" onclick="unequip('hz')" style="padding:4px 8px;font-size:12px;" data-i18n="remove">Wyjmij</button></div></div>
-                <div class="slot"><div><small data-i18n="stand">PODSTAWA / OBUDOWA</small><strong id="sstand">-</strong></div><div><span style="color:#4caf50;font-weight:bold" id="pstand">0 zÄąâ€š</span><button class="btn sell" id="ustand" onclick="unequip('stand')" style="padding:4px 8px;font-size:12px;" data-i18n="remove">Wyjmij</button></div></div>
+                <div class="slot"><div><small data-i18n="panel">MATRYCA</small><strong id="spanel">-</strong></div><div><span style="color:#4caf50;font-weight:bold" id="ppanel">0 zł</span><button class="btn sell" id="upanel" onclick="unequip('panel')" style="padding:4px 8px;font-size:12px;" data-i18n="remove">Wyjmij</button></div></div>
+                <div class="slot"><div><small data-i18n="resolution">ROZDZIELCZOŚĆ</small><strong id="sres">-</strong></div><div><span style="color:#4caf50;font-weight:bold" id="pres">0 zł</span><button class="btn sell" id="ures" onclick="unequip('res')" style="padding:4px 8px;font-size:12px;" data-i18n="remove">Wyjmij</button></div></div>
+                <div class="slot"><div><small data-i18n="refresh">ODŚWIEŻANIE (Hz)</small><strong id="shz">-</strong></div><div><span style="color:#4caf50;font-weight:bold" id="phz">0 zł</span><button class="btn sell" id="uhz" onclick="unequip('hz')" style="padding:4px 8px;font-size:12px;" data-i18n="remove">Wyjmij</button></div></div>
+                <div class="slot"><div><small data-i18n="stand">PODSTAWA / OBUDOWA</small><strong id="sstand">-</strong></div><div><span style="color:#4caf50;font-weight:bold" id="pstand">0 zł</span><button class="btn sell" id="ustand" onclick="unequip('stand')" style="padding:4px 8px;font-size:12px;" data-i18n="remove">Wyjmij</button></div></div>
             </div>
-            <button class="bench" onclick="bench()" data-i18n="benchmark">Ä‘ĹşĹˇâ‚¬ Uruchom Test WydajnoÄąâ€şci (Benchmark)</button>
-            <div class="log" id="log" data-i18n="selectParts">Wybierz czĂ„â„˘Äąâ€şci ze sklepu obok!</div>
+            <button class="bench" onclick="bench()" data-i18n="benchmark">Uruchom test wydajności (Benchmark)</button>
+            <div class="log" id="log" data-i18n="selectParts">Wybierz części ze sklepu obok!</div>
             <!-- watermark: natan901 -->
             <div class="log" id="client-panel" role="region" aria-live="polite" aria-label="Client ticket"></div>
             <h2 style="margin-top:20px"><span data-i18n="inventory">Inventory</span></h2>
@@ -565,9 +565,9 @@
                         <h2>
                 <span><span data-i18n="shop">Parts shop</span></span>
                 <select id="sort-sel" onchange="ui()" style="background:#252526;color:#fff;border:1px solid #444;border-radius:5px;padding:5px 8px;font-size:13px;cursor:pointer;">
-                    <option value="def" data-i18n="sortDefault">Sortuj: DomyÄąâ€şlnie</option>
-                    <option value="p-asc" data-i18n="sortPriceAsc">Od najtaÄąâ€žszej do najdroÄąÄ˝szej</option>
-                    <option value="p-desc" data-i18n="sortPriceDesc">Od najdroÄąÄ˝szej do najtaÄąâ€žszej</option>
+                    <option value="def" data-i18n="sortDefault">Sortuj: domyślnie</option>
+                    <option value="p-asc" data-i18n="sortPriceAsc">Od najtańszej do najdroższej</option>
+                    <option value="p-desc" data-i18n="sortPriceDesc">Od najdroższej do najtańszej</option>
                     <option value="v-asc" data-i18n="sortPowerAsc">Od najgorszej do najlepszej</option>
                     <option value="v-desc" data-i18n="sortPowerDesc">Od najlepszej do najgorszej</option>
                 </select>
@@ -583,8 +583,8 @@
             </div>
                         <div class="tabs" id="tabs-mon" style="display:none;">
                 <button class="tab act" id="t-panel" onclick="setTab('panel')" data-i18n="panel">MATRYCA</button>
-                <button class="tab" id="t-res" onclick="setTab('res')" data-i18n="resolution">ROZDZIELCZOÄąĹˇĂ„â€ </button>
-                <button class="tab" id="t-hz" onclick="setTab('hz')" data-i18n="refreshShort">ODÄąĹˇWIEÄąÂ»ANIE</button>
+                <button class="tab" id="t-res" onclick="setTab('res')" data-i18n="resolution">ROZDZIELCZOŚĆ</button>
+                <button class="tab" id="t-hz" onclick="setTab('hz')" data-i18n="refreshShort">ODŚWIEŻANIE</button>
                 <button class="tab" id="t-stand" onclick="setTab('stand')" data-i18n="standShort">PODSTAWA</button>
             </div>
             <input type="text" id="search-in" oninput="ui()" data-i18n-placeholder="searchPlaceholder" placeholder="Szukaj części po nazwie (np. RTX 4070, Ryzen 7, DDR5, M.2)..." style="width:100%;box-sizing:border-box;padding:9px 12px;margin-bottom:10px;border-radius:6px;border:1px solid #444;background:#121212;color:#fff;font-size:14px;">
@@ -600,10 +600,10 @@
         const jezyki = {
             pl: {
                 gameTitle: 'Ä‘Ĺşâ€“Ä„ÄŹÂ¸Ĺą PC Store Builder', language: 'JĂ„â„˘zyk', modePc: 'Ä‘Ĺşâ€“Ä„ÄŹÂ¸Ĺą Budowanie PC', modeMonitor: 'Ä‘Ĺşâ€śĹź Budowanie monitora',
-                budget: 'BudÄąÄ˝et', setBudget: 'Ustaw', budgetOff: 'WyÄąâ€šĂ„â€¦cz budÄąÄ˝et (Ă˘ÂĹľ)', budgetOn: 'WÄąâ€šĂ„â€¦cz budÄąÄ˝et (Ă˘ÂĹľ)',
-                valuePc: 'WartoÄąâ€şĂ„â€ˇ PC', power: 'Moc', storage: 'Dysk', buildPc: 'Twoja obudowa PC', buildMonitor: 'TwÄ‚Ĺ‚j monitor',
-                gpu: 'GPU', cpu: 'CPU', ram: 'RAM', disk: 'Dysk', panel: 'Matryca', resolution: 'RozdzielczoÄąâ€şĂ„â€ˇ',
-                refresh: 'OdÄąâ€şwieÄąÄ˝anie (Hz)', refreshShort: 'OdÄąâ€şwieÄąÄ˝anie', stand: 'Podstawa / obudowa', standShort: 'Podstawa',
+                budget: 'Budżet', setBudget: 'Ustaw', budgetOff: 'Wyłącz budżet (∞)', budgetOn: 'Włącz budżet (∞)',
+                valuePc: 'Wartość PC', power: 'Moc', storage: 'Dysk', buildPc: 'Twoja obudowa PC', buildMonitor: 'Twój monitor',
+                gpu: 'GPU', cpu: 'CPU', ram: 'RAM', disk: 'Dysk', panel: 'Matryca', resolution: 'Rozdzielczość',
+                refresh: 'Częstotliwość odświeżania (Hz)', refreshShort: 'Odświeżanie', stand: 'Podstawa / obudowa', standShort: 'Podstawa',
                 remove: 'Wyjmij', benchmark: 'Ä‘ĹşĹˇâ‚¬ Uruchom test wydajnoÄąâ€şci', selectParts: 'Wybierz czĂ„â„˘Äąâ€şci ze sklepu obok!',
                 inventory: 'Magazyn', emptyInventory: 'Brak czĂ„â„˘Äąâ€şci w magazynie.', shop: 'Sklep z podzespoÄąâ€šami',
                 sortDefault: 'Sortuj: domyÄąâ€şlnie', sortPriceAsc: 'Od najtaÄąâ€žszej do najdroÄąÄ˝szej',
@@ -1635,7 +1635,7 @@
             Object.assign(jezyki[kod], tlumaczeniaZasilania[kod]));
 
         const tlumaczeniaUruchamiania = {
-            pl: { bootStarting: 'Uruchamianie komputeraĂ˘â‚¬Â¦', bootRemaining: 'Pulpit uruchomi siĂ„â„˘ za {seconds} s', goToBios: 'PrzejdÄąĹź do BIOS-u', proceedDesktop: 'PrzejdÄąĹź do pulpitu', biosTitle: 'Ustawienia BIOS', biosHint: 'To symulacja BIOS-u. SprawdÄąĹź podzespoÄąâ€šy, a nastĂ„â„˘pnie przejdÄąĹź do pulpitu.', xmpAmd: 'XMP', expoIntel: 'EXPO' },
+            pl: { bootStarting: 'Uruchamianie komputera…', bootRemaining: 'Pulpit uruchomi się za {seconds} s', goToBios: 'Przejdź do BIOS-u', proceedDesktop: 'Przejdź do pulpitu', biosTitle: 'Ustawienia BIOS', biosHint: 'To symulacja BIOS-u. Sprawdź podzespoły, a następnie przejdź do pulpitu.', xmpAmd: 'XMP', expoIntel: 'EXPO' },
             en: { bootStarting: 'Starting PCĂ˘â‚¬Â¦', bootRemaining: 'Auto-starting in {seconds}s', goToBios: 'Go to BIOS', proceedDesktop: 'Proceed to desktop', biosTitle: 'BIOS Setup', biosHint: 'This is a simulated BIOS. Review your hardware, then proceed to the desktop.', xmpAmd: 'XMP', expoIntel: 'EXPO' },
             es: { bootStarting: 'Iniciando el PCĂ˘â‚¬Â¦', bootRemaining: 'Inicio automÄ‚Ë‡tico en {seconds}s', goToBios: 'Entrar en BIOS', proceedDesktop: 'Ir al escritorio', biosTitle: 'ConfiguraciÄ‚Ĺ‚n de BIOS', biosHint: 'Este BIOS es una simulaciÄ‚Ĺ‚n. Revisa el hardware y continÄ‚Ĺźa al escritorio.', xmpAmd: 'XMP', expoIntel: 'EXPO' },
             ru: { bootStarting: 'Äâ€”ÄÂ°ÄĹĽĹÂĹÂÄĹź ÄĹşÄĹˇĂ˘â‚¬Â¦', bootRemaining: 'ÄÂÄË›Ĺâ€šÄÄľÄÂ·ÄÂ°ÄĹĽĹÂĹÂÄĹź Ĺâ€ˇÄÂµĹâ‚¬ÄÂµÄÂ· {seconds} ĹÂ', goToBios: 'Äâ€™ÄÄľÄÄ…Ĺâ€šÄÂ¸ ÄË› BIOS', proceedDesktop: 'ÄĹşÄÂµĹâ‚¬ÄÂµÄÄ…Ĺâ€šÄÂ¸ ÄËťÄÂ° Ĺâ‚¬ÄÂ°ÄÂ±ÄÄľĹâ€ˇÄÂ¸ÄÄ… ĹÂĹâ€šÄÄľÄÂ»', biosTitle: 'ÄĹĄÄÂ°ĹÂĹâ€šĹâ‚¬ÄÄľÄÄ…ÄĹźÄÂ° BIOS', biosHint: 'ÄÂ­Ĺâ€šÄÄľ ĹÂÄÂ¸ÄÄ˝ĹÂÄÂ»ĹĹąĹâ€ ÄÂ¸ĹĹą BIOS. ÄĹşĹâ‚¬ÄÄľÄË›ÄÂµĹâ‚¬ĹĹšĹâ€šÄÂµ ÄĹźÄÄľÄÄ˝ÄĹĽÄÂ»ÄÂµÄĹźĹâ€šĹÂĹĹ˝Ĺâ€°ÄÂ¸ÄÂµ ÄÂ¸ ÄĹĽÄÂµĹâ‚¬ÄÂµÄÄ…ÄÂ´ÄÂ¸Ĺâ€šÄÂµ ÄËťÄÂ° Ĺâ‚¬ÄÂ°ÄÂ±ÄÄľĹâ€ˇÄÂ¸ÄÄ… ĹÂĹâ€šÄÄľÄÂ».', xmpAmd: 'XMP', expoIntel: 'EXPO' },
@@ -1825,6 +1825,13 @@
                 ['Ä‘ĹşĹşË', '🖥️'], ['Ä‘Ĺşâ€ťÂ´', '🛠️'],
                 ['zÄąâ€š', 'zł'], ['Ă˘ÂĹľ', '∞'], ['Ă˘Ĺ›â€¦', '✅'], ['Ă˘ĹąÂ»', '⏻'],
                 ['Ă˘â‚¬â„˘', "'"], ['Ă˘â‚¬Â¦', '…'], ['Ă˘â‚¬â€ť', '–'], ['Ă˘â‚¬Ë', '•']
+                ,['ÄąÄ˝', 'ąż'], ['Äąâ€ž', 'ąć'], ['Äąâ€žs', 'ąs'], ['Äąâ€ť', 'ąż']
+                ,['Äąâ€š', 'ął'], ['Äąâ€ˇ', 'ę'], ['Äąâ€ş', 'ąś'], ['ÄąĹź', 'źć']
+                ,['Ă„â„˘', 'ę'], ['Ă„â€ˇ', 'ę'], ['Ă„â€¦', 'ą'], ['Ă„Ĺş', 'ż']
+                ,['Ă„Ĺ‚', 'ł'], ['Ă„Ĺ˝', 'ź'], ['Ä‚Ĺ‚', 'ó'], ['Ä‚Ĺş', 'ż']
+                ,['Ä‚Â§', 'ł'], ['Ä‚Âł', 'ą'], ['Ä‚Ë‡', 'ą'], ['Ä‚Ĺž', 'ż']
+                ,['Ă˘Ĺ¡', '×'], ['Ă˘Ă','×'], ['Ä‘ĹşĹ˝Â¨', '🎨'], ['Ä‘ĹşĹşĹ¸', '🧮']
+                ,['Ä‘ĹşĹ¸Â§', '📝'], ['Ä‘ĹşĹąÂ ', '🪟'], ['Ă˘Ââ€™', '−'], ['Ä‚Â·', '·'], ['Ä‚â€”', '×']
             ];
             let wynik = tekst;
             naprawy.forEach(([zle, dobre]) => {
@@ -2250,6 +2257,12 @@
         });
         Object.keys(uzupelnieniaTlumaczen).forEach(kod => {
             Object.assign(jezyki[kod], uzupelnieniaTlumaczen[kod]);
+        });
+
+        Object.keys(jezyki).forEach(kod => {
+            Object.keys(jezyki[kod]).forEach(klucz => {
+                jezyki[kod][klucz] = naprawKodowanieTekstu(jezyki[kod][klucz]);
+            });
         });
 
         let jezyk = 'en';
@@ -2765,10 +2778,10 @@
                 { id: 'mh8', c: 'hz', n: '540 Hz Ultra E-Sport', v: 580, p: 1750 }
             ],
             stand: [
-                { id: 'ms1', c: 'stand', n: 'Podstawa staÄąâ€ša (Tylko pochylenie)', v: 1.0, p: 60 },
-                { id: 'ms2', c: 'stand', n: 'Podstawa z regulacjĂ„â€¦ wysokoÄąâ€şci', v: 1.2, p: 150 },
+                { id: 'ms1', c: 'stand', n: 'Podstawa stała (tylko pochylenie)', v: 1.0, p: 60 },
+                { id: 'ms2', c: 'stand', n: 'Podstawa z regulacją wysokości', v: 1.2, p: 150 },
                 { id: 'ms3', c: 'stand', n: 'Podstawa Pivot + Hub USB + RGB', v: 1.5, p: 320 },
-                { id: 'ms4', c: 'stand', n: 'RamiĂ„â„˘ biurkowe gazowe Pro', v: 1.8, p: 480 }
+                { id: 'ms4', c: 'stand', n: 'Ramię biurkowe gazowe Pro', v: 1.8, p: 480 }
             ]
         };
                let mode = 'pc';
@@ -3513,7 +3526,7 @@
                 : (mon.panel.p + mon.res.p + mon.hz.p + mon.stand.p);
             const mult = isPc ? pc.disk.v : mon.stand.v;
 
-            document.getElementById('m').innerText = noB ? 'Ă˘ÂĹľ' : formatMoney(money);
+            document.getElementById('m').innerText = noB ? '∞' : formatMoney(money);
             document.getElementById('val').innerText = formatMoney(cost);
             document.getElementById('vbox').innerText = tlumacz('total', { amount: cost });
             document.getElementById('p').innerText = pwr + ' ' + tlumacz('points');
@@ -3901,13 +3914,13 @@
         let indeksKoloru = 0;
         let zegarTimer = null;
         const katalogAplikacji = [
-            { id: 'notatnik', icon: 'Ä‘Ĺşâ€śĹĄ', klucz: 'notes' },
-            { id: 'kalkulator', icon: 'Ä‘ĹşÂ§Â®', klucz: 'calculator' },
-            { id: 'kolory', icon: 'Ä‘ĹşĹ˝Â¨', klucz: 'colorTest' },
-            { id: 'zegar', icon: 'Ä‘Ĺşâ€˘â€™', klucz: 'clock', opis: 'clockDescription' },
-            { id: 'blockhaven', icon: 'Ä‘ĹşĹšÂ±', klucz: 'blockGame', opis: 'blockGameDescription' },
-            { id: 'gamecheck', icon: 'Ä‘ĹşĹ˝Â®', klucz: 'gameCheckApp', opis: 'gameCheckDescription' },
-            { id: 'settings', icon: 'Ă˘Ĺˇâ„˘ÄŹÂ¸Ĺą', klucz: 'settings', opis: 'settingsDescription', builtIn: true }
+            { id: 'notatnik', icon: '📝', klucz: 'notes' },
+            { id: 'kalkulator', icon: '🧮', klucz: 'calculator' },
+            { id: 'kolory', icon: '🎨', klucz: 'colorTest' },
+            { id: 'zegar', icon: '🕒', klucz: 'clock', opis: 'clockDescription' },
+            { id: 'blockhaven', icon: '🧱', klucz: 'blockGame', opis: 'blockGameDescription' },
+            { id: 'gamecheck', icon: '🎮', klucz: 'gameCheckApp', opis: 'gameCheckDescription' },
+            { id: 'settings', icon: '⚙️', klucz: 'settings', opis: 'settingsDescription', builtIn: true }
         ];
         const zainstalowaneAplikacje = new Set(['notatnik', 'kalkulator', 'kolory', 'settings']);
         const koloryTestowe = [
@@ -3934,7 +3947,7 @@
                 '<button class="app-icon" onclick="otworzAplikacje(&quot;' + app.id + '&quot;)"><span>' +
                 app.icon + '</span><small>' + tlumacz(app.klucz) + '</small></button>'
             ).join('');
-            return apps + '<button class="app-icon" onclick="otworzAplikacje(&quot;sklep&quot;)"><span>Ä‘Ĺşâ€şĹ¤ÄŹÂ¸Ĺą</span><small>' +
+            return apps + '<button class="app-icon" onclick="otworzAplikacje(&quot;sklep&quot;)"><span>🛍️</span><small>' +
                 tlumacz('appStore') + '</small></button>';
         }
 
@@ -3997,7 +4010,7 @@
             ).join('');
 
             layer.innerHTML = '<div class="app-window"><div class="app-titlebar"><span>Ă˘Ĺˇâ„˘ÄŹÂ¸Ĺą ' +
-                tlumacz('settings') + '</span><button onclick="pokazPulpit()">Ă˘Ĺ›â€˘</button></div>' +
+                tlumacz('settings') + '</span><button onclick="pokazPulpit()">×</button></div>' +
                 '<div class="app-content"><div class="settings-app">' +
                 '<section class="settings-card"><h3>' + tlumacz('displaySettings') + '</h3>' +
                 '<label class="settings-control"><span>' + tlumacz('resolution') +
@@ -4108,7 +4121,7 @@
             if (!blockWorld) blockWorld = createBlockWorld();
             const layer = document.getElementById('app-layer');
             layer.innerHTML = '<div class="app-window"><div class="app-titlebar"><span>Ä‘ĹşĹšÂ± ' +
-                tlumacz('blockGame') + '</span><button onclick="pokazPulpit()">Ă˘Ĺ›â€˘</button></div>' +
+                tlumacz('blockGame') + '</span><button onclick="pokazPulpit()">×</button></div>' +
                 '<div class="app-content block-game-content"><div class="block-game">' +
                 '<div class="block-game-top"><span id="block-game-status" class="block-game-status"></span>' +
                 '<span class="block-game-hint" title="' + tlumacz('gameMove') + '">Ă˘ĹšÂ¨ WASD</span>' +
@@ -4139,7 +4152,7 @@
                 selectedCompatibilityGame = '';
             }
             layer.innerHTML = '<div class="app-window"><div class="app-titlebar"><span>Ä‘ĹşĹ˝Â® ' +
-                tlumacz('gameCheckApp') + '</span><button onclick="pokazPulpit()">Ă˘Ĺ›â€˘</button></div>' +
+                tlumacz('gameCheckApp') + '</span><button onclick="pokazPulpit()">×</button></div>' +
                 '<div class="app-content"><div class="compat-app"><label for="game-check-select">' +
                 tlumacz('gameCheckChoose') + '</label><select id="game-check-select"></select>' +
                 '<div id="game-check-result" class="compat-result"></div></div></div></div>';
@@ -4542,16 +4555,16 @@
             aktywnaAplikacja = aplikacja;
 
             if (aplikacja === 'sklep') {
-                warstwa.innerHTML = '<div class="app-window"><div class="app-titlebar"><span>Ä‘Ĺşâ€şĹ¤ÄŹÂ¸Ĺą ' +
-                    tlumacz('appStore') + '</span><button onclick="pokazPulpit()">Ă˘Ĺ›â€˘</button></div>' +
+                warstwa.innerHTML = '<div class="app-window"><div class="app-titlebar"><span>🛍️ ' +
+                    tlumacz('appStore') + '</span><button onclick="pokazPulpit()">×</button></div>' +
                     '<div class="app-content"><div id="app-store-list" class="app-store-list"></div></div></div>';
                 aktualizujSklepAplikacji();
             } else if (aplikacja === 'notatnik') {
-                warstwa.innerHTML = '<div class="app-window"><div class="app-titlebar"><span>Ä‘Ĺşâ€śĹĄ ' + tlumacz('notes') + '</span><button onclick="pokazPulpit()">Ă˘Ĺ›â€˘</button></div><div class="app-content"><textarea id="notepad-area" class="notepad-area" placeholder="' + tlumacz('notesPlaceholder') + '" oninput="zapiszNotatke(this.value)"></textarea></div></div>';
+                warstwa.innerHTML = '<div class="app-window"><div class="app-titlebar"><span>📝 ' + tlumacz('notes') + '</span><button onclick="pokazPulpit()">×</button></div><div class="app-content"><textarea id="notepad-area" class="notepad-area" placeholder="' + tlumacz('notesPlaceholder') + '" oninput="zapiszNotatke(this.value)"></textarea></div></div>';
                 document.getElementById('notepad-area').value = tekstNotatnika;
             } else if (aplikacja === 'kalkulator') {
-                warstwa.innerHTML = '<div class="app-window"><div class="app-titlebar"><span>Ä‘ĹşÂ§Â® ' + tlumacz('calculator') + '</span><button onclick="pokazPulpit()">Ă˘Ĺ›â€˘</button></div><div class="app-content"><div id="calc-display" class="calc-display"></div><div class="calc-grid">' +
-                    '<button onclick="nacisnijKalkulator(&quot;clear&quot;)">C</button><button onclick="nacisnijKalkulator(&quot;Ä‚Â·&quot;)">Ä‚Â·</button><button onclick="nacisnijKalkulator(&quot;Ä‚â€”&quot;)">Ä‚â€”</button><button onclick="nacisnijKalkulator(&quot;Ă˘Ââ€™&quot;)">Ă˘Ââ€™</button>' +
+                warstwa.innerHTML = '<div class="app-window"><div class="app-titlebar"><span>🧮 ' + tlumacz('calculator') + '</span><button onclick="pokazPulpit()">×</button></div><div class="app-content"><div id="calc-display" class="calc-display"></div><div class="calc-grid">' +
+                    '<button onclick="nacisnijKalkulator(&quot;clear&quot;)">C</button><button onclick="nacisnijKalkulator(&quot;÷&quot;)">÷</button><button onclick="nacisnijKalkulator(&quot;×&quot;)">×</button><button onclick="nacisnijKalkulator(&quot;−&quot;)">−</button>' +
                     '<button onclick="nacisnijKalkulator(&quot;7&quot;)">7</button><button onclick="nacisnijKalkulator(&quot;8&quot;)">8</button><button onclick="nacisnijKalkulator(&quot;9&quot;)">9</button><button onclick="nacisnijKalkulator(&quot;+&quot;)">+</button>' +
                     '<button onclick="nacisnijKalkulator(&quot;4&quot;)">4</button><button onclick="nacisnijKalkulator(&quot;5&quot;)">5</button><button onclick="nacisnijKalkulator(&quot;6&quot;)">6</button><button onclick="nacisnijKalkulator(&quot;=&quot;)">=</button>' +
                     '<button onclick="nacisnijKalkulator(&quot;1&quot;)">1</button><button onclick="nacisnijKalkulator(&quot;2&quot;)">2</button><button onclick="nacisnijKalkulator(&quot;3&quot;)">3</button><button onclick="nacisnijKalkulator(&quot;0&quot;)">0</button>' +
@@ -4559,11 +4572,11 @@
                     '</div></div></div>';
                 aktualizujWyswietlacz();
             } else if (aplikacja === 'kolory') {
-                warstwa.innerHTML = '<div class="app-window"><div class="app-titlebar"><span>Ä‘ĹşĹ˝Â¨ ' + tlumacz('colorTest') + '</span><button onclick="pokazPulpit()">Ă˘Ĺ›â€˘</button></div><div class="app-content"><div id="color-demo" class="color-demo"></div><div id="color-label" class="color-label"></div><button onclick="nastepnyKolor()">' + tlumacz('nextColor') + '</button></div></div>';
+                warstwa.innerHTML = '<div class="app-window"><div class="app-titlebar"><span>🎨 ' + tlumacz('colorTest') + '</span><button onclick="pokazPulpit()">×</button></div><div class="app-content"><div id="color-demo" class="color-demo"></div><div id="color-label" class="color-label"></div><button onclick="nastepnyKolor()">' + tlumacz('nextColor') + '</button></div></div>';
                 aktualizujKolor();
             } else if (aplikacja === 'zegar' && zainstalowaneAplikacje.has('zegar')) {
-                warstwa.innerHTML = '<div class="app-window"><div class="app-titlebar"><span>Ä‘Ĺşâ€˘â€™ ' +
-                    tlumacz('clock') + '</span><button onclick="pokazPulpit()">Ă˘Ĺ›â€˘</button></div>' +
+                warstwa.innerHTML = '<div class="app-window"><div class="app-titlebar"><span>🕒 ' +
+                    tlumacz('clock') + '</span><button onclick="pokazPulpit()">×</button></div>' +
                     '<div class="app-content"><div class="clock-view"><strong id="clock-time" class="clock-time"></strong>' +
                     '<span id="clock-date" class="clock-date"></span></div></div></div>';
                 aktualizujZegar();
@@ -4835,7 +4848,7 @@
                     ekran.innerHTML = '<div id="desktop"><div class="desktop-top" id="desktop-spec"></div>' +
                         '<div class="app-icons">' + htmlIkonAplikacji() + '</div>' +
                         '<div class="motion-test" aria-hidden="true"><div class="motion-track"><span class="motion-marker"></span></div></div>' +
-                        '<div id="app-layer"></div><div class="taskbar"><button onclick="pokazPulpit()">Ä‘ĹşĹąÂ </button><span>' + tlumacz('taskbar') + '</span></div></div>';
+                        '<div id="app-layer"></div><div class="taskbar"><button onclick="pokazPulpit()">🪟</button><span>' + tlumacz('taskbar') + '</span></div></div>';
                 }
             }
             if (stan === 'off' || stan === 'no-signal') {
